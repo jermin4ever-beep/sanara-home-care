@@ -166,9 +166,9 @@ export default function App() {
               <Sparkles className="w-4 h-4 text-cyan" />
               <span>Elevated Homemaker & Companion Care in Connecticut</span>
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold text-ink leading-[1.15] tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold text-ink leading-tight md:leading-snug py-1 overflow-visible tracking-tight">
               Thoughtful, dignified support in the comfort of{' '}
-              <span className="italic font-normal text-gradient">home.</span>
+              <span className="italic font-normal text-gradient leading-tight md:leading-snug py-1 overflow-visible inline-block">home.</span>
             </h1>
             <p className="text-lg sm:text-xl text-slate leading-relaxed max-w-2xl">
               Sanara Home Care pairs your loved one with warm, thoroughly vetted companions who bring calm, structure, and genuine connection to everyday living—giving families across Connecticut complete peace of mind.
@@ -211,19 +211,20 @@ export default function App() {
               <img
                 src={PHOTO_HERO}
                 alt="Caregiver in mustard yellow cardigan with senior in pink sweater holding hands on couch"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
                 loading="eager"
                 fetchPriority="high"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-sapphire/35 via-transparent to-transparent" />
+              {/* Soft edge wash only — keep faces clear */}
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
 
-              {/* Floating trust overlays on photo */}
-              <div className="absolute top-3 left-3 bg-white/90 backdrop-blur rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] shadow-sm text-sapphire flex items-center gap-2">
+              {/* Margin-only floating badges — corners, never over faces */}
+              <div className="absolute top-3 left-3 bg-white/95 backdrop-blur rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] shadow-sm text-sapphire flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-cyan" />
                 Photo ID Verified
               </div>
 
-              <div className="absolute -top-1 -right-2 md:-right-4 translate-y-6 bg-white rounded-[16px] border border-black/10 shadow-float p-3 max-w-[180px]">
+              <div className="absolute top-3 right-3 bg-white rounded-[16px] border border-black/10 shadow-float p-3 max-w-[160px]">
                 <div className="flex items-center gap-2 mb-1">
                   <img
                     src="/sanara-logo.png"
@@ -233,18 +234,16 @@ export default function App() {
                   <span className="text-[11px] font-bold text-sapphire uppercase tracking-wide">ID Badge</span>
                 </div>
                 <p className="text-[11px] text-slate leading-snug">
-                  Photo ID Verified — trusted companions, colorful care
+                  Photo ID Verified — trusted companions
                 </p>
               </div>
 
-              <div className="absolute bottom-3 left-3 right-3 flex justify-between items-end gap-3">
-                <div className="bg-white/95 backdrop-blur rounded-[14px] px-3 py-2 shadow-sm max-w-[70%]">
-                  <div className="text-[12px] font-semibold text-ink">Live-in comfort ✓</div>
-                  <div className="text-[11px] text-slate">Maria & Edith — Together 14 months</div>
-                </div>
-                <div className="bg-[var(--ink)] text-white rounded-full px-3 py-1 text-[10px] font-semibold tracking-wide">
-                  Windsor home
-                </div>
+              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur rounded-[14px] px-3 py-2 shadow-sm max-w-[58%]">
+                <div className="text-[12px] font-semibold text-ink">Live-in comfort ✓</div>
+                <div className="text-[11px] text-slate">Maria & Edith — Together 14 months</div>
+              </div>
+              <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur text-sapphire rounded-full px-3 py-1 text-[10px] font-semibold tracking-wide shadow-sm border border-black/5">
+                Windsor home
               </div>
             </div>
 
@@ -266,13 +265,13 @@ export default function App() {
       {/* 2–3) Service photo cards — kitchen then puzzle — plus supporting vercel services */}
       <section id="services" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-mint/50 border-y border-border-cool">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="max-w-3xl space-y-4">
+          <div className="max-w-3xl space-y-4 overflow-visible">
             <span className="text-sm font-semibold uppercase tracking-widest text-sapphire">
               Comprehensive Non-Medical Support
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight md:leading-snug py-1 overflow-visible">
               Tailored daily assistance designed around your loved one’s{' '}
-              <span className="text-gradient italic font-normal">rhythm.</span>
+              <span className="text-gradient italic font-normal leading-tight md:leading-snug py-1 overflow-visible inline-block">rhythm.</span>
             </h2>
             <p className="text-lg text-slate leading-relaxed">
               We focus on the practical tasks and warm human connection that make independent living safe, joyful, and sustainable.
@@ -280,68 +279,68 @@ export default function App() {
           </div>
 
           <div className="grid md:grid-cols-12 gap-4 md:gap-5">
-            {/* Service card 1 — kitchen */}
-            <div className="md:col-span-7 group bg-white rounded-[24px] md:rounded-[28px] border border-black/[0.06] overflow-hidden shadow-soft">
-              <div className="relative aspect-[1.2/1] md:aspect-[16/11] overflow-hidden bg-mist">
+            {/* Service card 1 — kitchen: image top, copy below (no text over faces) */}
+            <div className="md:col-span-7 group bg-white rounded-[24px] md:rounded-[28px] border border-black/[0.06] overflow-hidden shadow-soft flex flex-col">
+              <div className="relative aspect-[16/10] overflow-hidden bg-mist shrink-0">
                 <img
                   src={PHOTO_KITCHEN}
                   alt="Homemaker services - diverse caregivers in kitchen assisting with meal prep"
-                  className="img-zoom absolute inset-0 h-full w-full object-cover"
+                  className="img-zoom absolute inset-0 h-full w-full object-cover object-center"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-sapphire/55 via-sapphire/10 to-transparent" />
-                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur rounded-full px-3 py-1.5 text-[11px] font-semibold text-sapphire">
+                <div className="absolute top-3 left-3 bg-white/95 backdrop-blur rounded-full px-3 py-1.5 text-[11px] font-semibold text-sapphire shadow-sm">
                   01 / Homemaker
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7 text-white">
-                  <div className="flex items-center gap-2 mb-2 text-cyan">
-                    <Home className="w-5 h-5" />
-                    <span className="text-xs font-semibold uppercase tracking-wider">Calm Environment</span>
-                  </div>
-                  <h3 className="font-serif text-2xl md:text-3xl font-semibold">Homemaker & Light Housekeeping</h3>
-                  <p className="mt-2 text-white/90 text-[15px] md:text-base max-w-xl leading-relaxed">
-                    Keeping the home sanctuary spotless, organized, and hazard-free without disrupting your loved one’s cherished routines.
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
-                    <span className="rounded-full bg-white/15 px-3 py-1">Laundry & fresh linens</span>
-                    <span className="rounded-full bg-white/15 px-3 py-1">Dusting, vacuuming & tidying</span>
-                    <span className="rounded-full bg-white/15 px-3 py-1">Kitchen & bathroom sanitization</span>
-                  </div>
+                <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur rounded-full px-3 py-1.5 text-[11px] font-semibold text-sapphire shadow-sm flex items-center gap-1.5">
+                  <Home className="w-3.5 h-3.5 text-cyan" />
+                  Calm Environment
+                </div>
+              </div>
+              <div className="p-6 md:p-8 space-y-4 bg-white">
+                <h3 className="font-serif text-2xl md:text-3xl font-semibold text-ink leading-tight md:leading-snug py-1 overflow-visible">
+                  Homemaker & Light Housekeeping
+                </h3>
+                <p className="text-slate text-[15px] md:text-base max-w-xl leading-relaxed">
+                  Keeping the home sanctuary spotless, organized, and hazard-free without disrupting your loved one’s cherished routines.
+                </p>
+                <div className="flex flex-wrap gap-2 text-[12px]">
+                  <span className="rounded-full bg-mist text-sapphire px-3 py-1.5 font-medium">Laundry & fresh linens</span>
+                  <span className="rounded-full bg-mist text-sapphire px-3 py-1.5 font-medium">Dusting, vacuuming & tidying</span>
+                  <span className="rounded-full bg-mist text-sapphire px-3 py-1.5 font-medium">Kitchen & bathroom sanitization</span>
                 </div>
               </div>
             </div>
 
-            {/* Service card 2 — puzzle */}
-            <div className="md:col-span-5 feature-dark rounded-[24px] md:rounded-[28px] overflow-hidden relative min-h-[320px]">
-              <div className="absolute top-0 right-0 w-[140px] h-[140px] bg-white/10 rounded-full blur-[18px]" />
-              <div className="relative h-full flex flex-col">
-                <div className="relative aspect-[5/4] overflow-hidden">
-                  <img
-                    src={PHOTO_PUZZLE}
-                    alt="Senior in bright pink cardigan with caregiver in terracotta red doing puzzle together"
-                    className="img-zoom absolute inset-0 h-full w-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#032B52]/80 via-transparent to-transparent" />
-                  <div className="absolute top-3 left-3 bg-white/90 backdrop-blur rounded-full px-3 py-1.5 text-[11px] font-semibold text-sapphire">
-                    02 / Companion Care
-                  </div>
+            {/* Service card 2 — puzzle: text above, photo below */}
+            <div className="md:col-span-5 feature-dark rounded-[24px] md:rounded-[28px] relative p-6 md:p-7 flex flex-col">
+              <div className="absolute top-0 right-0 w-[140px] h-[140px] bg-white/10 rounded-full blur-[18px] pointer-events-none" />
+              <div className="relative space-y-3">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-semibold text-white">
+                  02 / Companion Care
                 </div>
-                <div className="p-6 md:p-7 flex-1 flex flex-col justify-end">
-                  <div className="flex items-center gap-2 mb-2 text-cyan">
-                    <Smile className="w-5 h-5" />
-                    <span className="text-xs font-semibold uppercase tracking-wider">Connection & Joy</span>
-                  </div>
-                  <h3 className="font-serif text-2xl font-semibold text-white">Companion Care & Social Engagement</h3>
-                  <p className="mt-2 text-white/85 text-[15px] leading-relaxed">
-                    Meaningful daily conversation, shared hobbies, cognitive games, and warm companionship that prevent isolation and keep spirits bright.
-                  </p>
-                  <ul className="mt-4 space-y-1.5 text-[13px] text-white/90">
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-cyan" />Daily check-ins & conversation</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-cyan" />Accompanied walks & hobbies</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-cyan" />Memory & cognitive engagement</li>
-                  </ul>
+                <div className="flex items-center gap-2 text-cyan">
+                  <Smile className="w-5 h-5" />
+                  <span className="text-xs font-semibold uppercase tracking-wider">Connection & Joy</span>
                 </div>
+                <h3 className="font-serif text-2xl font-semibold text-white leading-tight md:leading-snug py-1 overflow-visible">
+                  Companion Care & Social Engagement
+                </h3>
+                <p className="text-white/85 text-[15px] leading-relaxed">
+                  Meaningful daily conversation, shared hobbies, cognitive games, and warm companionship that prevent isolation and keep spirits bright.
+                </p>
+                <ul className="space-y-1.5 text-[13px] text-white/90">
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-cyan" />Daily check-ins & conversation</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-cyan" />Accompanied walks & hobbies</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-cyan" />Memory & cognitive engagement</li>
+                </ul>
+              </div>
+              <div className="relative rounded-2xl overflow-hidden aspect-[16/10] mt-6 shrink-0">
+                <img
+                  src={PHOTO_PUZZLE}
+                  alt="Senior in bright pink cardigan with caregiver in terracotta red doing puzzle together"
+                  className="img-zoom absolute inset-0 h-full w-full object-cover object-center"
+                  loading="lazy"
+                />
               </div>
             </div>
 
@@ -547,23 +546,27 @@ export default function App() {
             </div>
           </div>
           <div className="md:col-span-6 grid grid-cols-2 gap-4">
-            <div className="rounded-[20px] overflow-hidden aspect-[0.9/1] shadow-soft border border-black/[0.06]">
+            <div className="relative rounded-[20px] overflow-hidden aspect-[0.9/1] shadow-soft border border-black/[0.06]">
               <img
                 src={PHOTO_HERO}
                 alt="Client assisted on couch"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[center_28%]"
                 loading="lazy"
               />
-              <div className="sr-only">Windsor • Live-in</div>
+              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur rounded-full px-3 py-1 text-[10px] font-semibold text-sapphire shadow-sm">
+                Windsor • Live-in
+              </div>
             </div>
-            <div className="rounded-[20px] overflow-hidden aspect-[0.9/1] shadow-soft border border-black/[0.06] mt-6">
+            <div className="relative rounded-[20px] overflow-hidden aspect-[0.9/1] shadow-soft border border-black/[0.06] mt-6">
               <img
                 src={PHOTO_KITCHEN}
                 alt="Kitchen assistance"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-center"
                 loading="lazy"
               />
-              <div className="sr-only">Hartford County</div>
+              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur rounded-full px-3 py-1 text-[10px] font-semibold text-sapphire shadow-sm">
+                Hartford County
+              </div>
             </div>
           </div>
         </div>

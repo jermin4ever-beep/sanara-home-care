@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --canvas: #F8FAFC;
-  --cool-mist: #F0F7FF;
-  --mint-whisper: #F2FBF4;
-  --sapphire: #03396C;
-  --cyan: #00B4D8;
-  --emerald: #3DAE2B;
-  --lime: #70E000;
+  --canvas: #FAFAFB;
+  --white: #FFFFFF;
+  --navy: #082447;
+  --crimson: #C41E3A;
+  --crimson-hover: #A3162E;
+  --crimson-accent: #B91C1C;
+  --mist: #F3F4F6;
   --slate: #334155;
-  --ink: #0F172A;
-  --glass: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(3, 57, 108, 0.12);
+  --ink: #082447;
+  --glass: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(8, 36, 71, 0.12);
 }
 
 @layer base {
@@ -36,29 +36,39 @@
   }
 
   ::selection {
-    background: rgba(0, 180, 216, 0.25);
-    color: var(--sapphire);
+    background: rgba(196, 30, 58, 0.18);
+    color: var(--navy);
   }
 }
 
 @layer components {
   .glass-card {
     background: var(--glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 32px rgba(3, 57, 108, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    box-shadow: 0 8px 28px rgba(8, 36, 71, 0.07);
   }
 
   .feature-dark {
-    background-image: linear-gradient(to bottom right, #032B52, #03396C, #007791);
+    background-color: var(--navy);
+    background-image: linear-gradient(to bottom right, #082447, #0B2F5C);
     color: #fff;
-    border: 1px solid rgba(34, 211, 238, 0.25);
-    box-shadow: 0 20px 40px rgba(8, 47, 73, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(8, 36, 71, 0.18);
+  }
+
+  .cta-crimson {
+    background-color: var(--crimson);
+    color: #fff;
+  }
+
+  .cta-crimson:hover {
+    background-color: var(--crimson-hover);
   }
 
   .cta-gradient {
-    background-image: linear-gradient(to right, #03396C, #0096C7, #3DAE2B);
+    background-image: linear-gradient(to right, #C41E3A, #A3162E);
     color: #fff;
   }
 
@@ -66,8 +76,17 @@
     filter: brightness(1.05);
   }
 
+  .banner-crimson {
+    background-image: linear-gradient(135deg, #C41E3A 0%, #A3162E 55%, #082447 140%);
+    color: #fff;
+  }
+
+  .text-accent {
+    color: var(--crimson-accent);
+  }
+
   .text-gradient {
-    background-image: linear-gradient(120deg, #03396C 0%, #00B4D8 45%, #3DAE2B 100%);
+    background-image: linear-gradient(120deg, #082447 0%, #C41E3A 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -75,10 +94,6 @@
 
   .mesh-surface {
     background-color: var(--canvas);
-    background-image:
-      radial-gradient(ellipse 80% 60% at 12% 18%, rgba(0, 180, 216, 0.12), transparent 55%),
-      radial-gradient(ellipse 70% 50% at 88% 8%, rgba(61, 174, 43, 0.10), transparent 50%),
-      radial-gradient(ellipse 55% 40% at 70% 85%, rgba(3, 57, 108, 0.06), transparent 45%);
   }
 }
 

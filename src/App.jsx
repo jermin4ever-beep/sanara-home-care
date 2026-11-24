@@ -365,54 +365,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Live-In Care — featured charcoal spotlight */}
-      <section id="live-in-care" className="scroll-mt-24 py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-canvas">
-        <div className="max-w-7xl mx-auto bg-charcoal rounded-[28px] overflow-hidden shadow-float">
-          <div className="grid md:grid-cols-2 gap-0 items-stretch">
-            <div className="relative min-h-[320px] md:min-h-full aspect-[4/5] md:aspect-auto">
-              <img
-                src={IMG.liveIn}
-                alt="Sanara live-in caregiver tucking a blanket around a senior at home in the evening"
-                className="absolute inset-0 h-full w-full object-cover object-top"
-                loading="lazy"
-              />
-            </div>
-            <div className="p-8 md:p-12 lg:p-14 flex flex-col justify-center space-y-5 text-white">
-              <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
-                  Most Requested
-                </span>
-                <span className="inline-flex items-center rounded-full bg-peach/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
-                  24/7 Peace of Mind
-                </span>
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
-                Live-In Care
-              </h2>
-              <p className="text-lg text-white/85 leading-relaxed">
-                Round-the-clock non-medical companionship so your loved one can age safely at home—day and night—with a consistent, vetted Sanara caregiver by their side.
-              </p>
-              <ul className="space-y-2.5 text-[15px] text-white/90">
-                {LIVE_IN_HIGHLIGHTS.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-blush shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#consultation"
-                onClick={requestLiveInCare}
-                className="inline-flex w-fit items-center gap-2 px-6 py-3.5 rounded-md cta-blush text-sm font-semibold transition-colors min-h-[48px]"
-              >
-                Request Live-In Care Plan
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Everyday Care cards + toggle */}
       <section id="services" className="scroll-mt-24 py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto space-y-10">
@@ -479,6 +431,54 @@ export default function App() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Live-In Care — featured charcoal spotlight */}
+      <section id="live-in-care" className="scroll-mt-24 mt-12 md:mt-16 py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-canvas">
+        <div className="max-w-7xl mx-auto bg-charcoal rounded-[28px] overflow-hidden shadow-float">
+          <div className="grid md:grid-cols-2 gap-0 items-stretch">
+            <div className="relative min-h-[320px] md:min-h-full aspect-[4/5] md:aspect-auto">
+              <img
+                src={IMG.liveIn}
+                alt="Sanara live-in caregiver tucking a blanket around a senior at home in the evening"
+                className="absolute inset-0 h-full w-full object-cover object-top"
+                loading="lazy"
+              />
+            </div>
+            <div className="p-8 md:p-12 lg:p-14 flex flex-col justify-center space-y-5 text-white">
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                  Most Requested
+                </span>
+                <span className="inline-flex items-center rounded-full bg-peach/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                  24/7 Peace of Mind
+                </span>
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                Live-In Care
+              </h2>
+              <p className="text-lg text-white/85 leading-relaxed">
+                Round-the-clock non-medical companionship so your loved one can age safely at home—day and night—with a consistent, vetted Sanara caregiver by their side.
+              </p>
+              <ul className="space-y-2.5 text-[15px] text-white/90">
+                {LIVE_IN_HIGHLIGHTS.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-blush shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#consultation"
+                onClick={requestLiveInCare}
+                className="inline-flex w-fit items-center gap-2 px-6 py-3.5 rounded-md cta-blush text-sm font-semibold transition-colors min-h-[48px]"
+              >
+                Request Live-In Care Plan
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

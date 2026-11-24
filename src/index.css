@@ -3,22 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --canvas: #FAFAFB;
+  --charcoal: #26313F;
+  --canvas: #F9F8F6;
   --white: #FFFFFF;
-  --navy: #082447;
-  --crimson: #C41E3A;
-  --crimson-hover: #A3162E;
-  --crimson-accent: #B91C1C;
-  --mist: #F3F4F6;
-  --slate: #334155;
-  --ink: #082447;
-  --glass: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(8, 36, 71, 0.12);
+  --blush: #E29D92;
+  --blush-hover: #D48A7E;
+  --peach: #F6DFCE;
+  --apricot: #F2B66D;
+  --mist: #EAEFF5;
+  --slate: #4A5563;
 }
 
 @layer base {
   html {
-    font-family: 'Lato', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     background-color: var(--canvas);
     color: var(--slate);
     scroll-behavior: smooth;
@@ -26,7 +24,7 @@
   }
 
   body {
-    font-family: 'Lato', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     background-color: var(--canvas);
     overflow-x: hidden;
   }
@@ -34,68 +32,33 @@
   h1, h2, h3, h4, .font-serif {
     font-family: 'Lora', Georgia, serif;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--charcoal);
   }
 
   ::selection {
-    background: rgba(196, 30, 58, 0.18);
-    color: var(--navy);
+    background: rgba(226, 157, 146, 0.35);
+    color: var(--charcoal);
   }
 }
 
 @layer components {
-  .glass-card {
-    background: var(--glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 28px rgba(8, 36, 71, 0.07);
+  .cta-blush {
+    background-color: var(--blush);
+    color: var(--charcoal);
   }
 
-  .feature-dark {
-    background-color: var(--navy);
-    background-image: linear-gradient(to bottom right, #082447, #0B2F5C);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 20px 40px rgba(8, 36, 71, 0.18);
+  .cta-blush:hover {
+    background-color: var(--blush-hover);
   }
 
-  .cta-crimson {
-    background-color: var(--crimson);
-    color: #fff;
+  .hero-vignette {
+    background:
+      linear-gradient(90deg, rgba(38, 49, 63, 0.96) 0%, rgba(38, 49, 63, 0.78) 42%, rgba(38, 49, 63, 0.28) 68%, rgba(38, 49, 63, 0.12) 100%),
+      linear-gradient(180deg, rgba(38, 49, 63, 0.15) 0%, transparent 35%, rgba(38, 49, 63, 0.35) 100%);
   }
 
-  .cta-crimson:hover {
-    background-color: var(--crimson-hover);
-  }
-
-  .cta-gradient {
-    background-image: linear-gradient(to right, #C41E3A, #A3162E);
-    color: #fff;
-  }
-
-  .cta-gradient:hover {
-    filter: brightness(1.05);
-  }
-
-  .banner-crimson {
-    background-image: linear-gradient(135deg, #C41E3A 0%, #A3162E 55%, #082447 140%);
-    color: #fff;
-  }
-
-  .text-accent {
-    color: var(--crimson-accent);
-  }
-
-  .text-gradient {
-    background-image: linear-gradient(120deg, #082447 0%, #C41E3A 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .mesh-surface {
-    background-color: var(--canvas);
+  .card-blush-edge {
+    border-top: 3px solid var(--blush);
   }
 }
 
@@ -106,5 +69,25 @@
 
   .group:hover .img-zoom {
     transform: scale(1.04);
+  }
+
+  .fade-cross-a {
+    animation: softCrossA 12s ease-in-out infinite;
+  }
+
+  .fade-cross-b {
+    animation: softCrossB 12s ease-in-out infinite;
+  }
+
+  @keyframes softCrossA {
+    0%, 42% { opacity: 1; }
+    50%, 92% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes softCrossB {
+    0%, 42% { opacity: 0; }
+    50%, 92% { opacity: 1; }
+    100% { opacity: 0; }
   }
 }

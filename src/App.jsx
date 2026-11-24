@@ -307,15 +307,16 @@ export default function App() {
         </div>
       </section>
 
-      {/* 50/50 split — walker + Sanara Standard */}
-      <section id="caregivers" className="relative">
-        <div className="grid md:grid-cols-2 min-h-[520px]">
-          <div className="bg-white px-6 sm:px-10 lg:px-16 py-16 md:py-24 flex flex-col justify-center space-y-6">
+      {/* Uniform Standard — 12-col split, no absolute float */}
+      <section id="caregivers" className="bg-gradient-to-b from-white from-50% to-charcoal to-50% lg:bg-[linear-gradient(to_right,#FFFFFF_0%,#FFFFFF_50%,#26313F_50%,#26313F_100%)]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+          {/* Left — white */}
+          <div className="lg:col-span-4 order-1 bg-white lg:bg-transparent px-2 sm:px-4 lg:px-2 py-6 lg:py-10 flex flex-col justify-center space-y-5">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blush">Active Support</span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
               Active, Hands-On Support
             </h2>
-            <p className="text-lg text-slate leading-relaxed max-w-md">
+            <p className="text-lg text-slate leading-relaxed">
               Certified, thoroughly vetted companions walk alongside your loved one—indoors and out—with calm confidence, clear communication, and consistent navy Sanara uniforms.
             </p>
             <a
@@ -327,7 +328,20 @@ export default function App() {
             </a>
           </div>
 
-          <div className="bg-charcoal px-6 sm:px-10 lg:px-16 py-16 md:py-24 flex flex-col justify-center space-y-6 text-white relative overflow-hidden">
+          {/* Center — walker photo in its own column */}
+          <div className="lg:col-span-4 order-2 flex justify-center">
+            <div className="w-full max-w-[320px] aspect-[3/4] rounded-2xl overflow-hidden shadow-float border-4 border-white">
+              <img
+                src={IMG.walker}
+                alt="Sanara caregiver assisting a senior with a walker outdoors"
+                className="h-full w-full object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          {/* Right — charcoal / Uniform Standard (fully visible) */}
+          <div className="lg:col-span-4 order-3 bg-charcoal lg:bg-transparent rounded-2xl lg:rounded-none px-6 sm:px-8 lg:px-2 py-10 lg:py-10 flex flex-col justify-center space-y-5 text-white">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
               The Sanara Uniform Standard
             </h2>
@@ -348,15 +362,6 @@ export default function App() {
               ))}
             </ul>
           </div>
-        </div>
-
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] sm:w-[240px] md:w-[280px] aspect-[3/4] rounded-2xl overflow-hidden shadow-float border-4 border-white z-10 hidden sm:block">
-          <img
-            src={IMG.walker}
-            alt="Sanara caregiver assisting a senior with a walker outdoors"
-            className="h-full w-full object-cover object-center"
-            loading="lazy"
-          />
         </div>
       </section>
 
@@ -498,22 +503,41 @@ export default function App() {
             </a>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-6 grid-rows-4 gap-3 h-[420px] md:h-[480px]">
-            <div className="col-span-3 row-span-2 rounded-2xl overflow-hidden">
+          <div className="lg:col-span-7 grid grid-cols-6 grid-rows-4 gap-3 min-h-[420px] md:min-h-[480px]">
+            <div className="col-span-3 row-span-2 rounded-2xl overflow-hidden min-h-[150px]">
               <img src={IMG.reading} alt="" className="h-full w-full object-cover" loading="lazy" />
             </div>
-            <div className="col-span-3 row-span-1 rounded-2xl overflow-hidden">
-              <img src={IMG.hydration} alt="" className="h-full w-full object-cover" loading="lazy" />
+            <div className="col-span-3 row-span-1 rounded-2xl overflow-hidden min-h-[150px]">
+              <img
+                src={IMG.hydration}
+                alt=""
+                className="h-full w-full object-cover object-[center_18%]"
+                loading="lazy"
+              />
             </div>
-            <div className="col-span-3 row-span-1 rounded-2xl bg-blush" />
-            <div className="col-span-2 row-span-2 rounded-2xl overflow-hidden">
+            <div className="col-span-3 row-span-1 rounded-2xl bg-blush min-h-[150px] px-5 py-4 flex flex-col justify-center space-y-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal/70">
+                The Sanara Promise
+              </span>
+              <p className="font-serif text-lg font-semibold text-charcoal leading-snug">
+                Care that feels like family—vetted, consistent, and always non-medical.
+              </p>
+            </div>
+            <div className="col-span-2 row-span-2 rounded-2xl overflow-hidden min-h-[150px]">
               <img src={IMG.housekeeping} alt="" className="h-full w-full object-cover" loading="lazy" />
             </div>
-            <div className="col-span-2 row-span-2 rounded-2xl overflow-hidden">
+            <div className="col-span-2 row-span-2 rounded-2xl overflow-hidden min-h-[150px]">
               <img src={IMG.groceryProduce} alt="" className="h-full w-full object-cover" loading="lazy" />
             </div>
-            <div className="col-span-2 row-span-1 rounded-2xl bg-mist" />
-            <div className="col-span-2 row-span-1 rounded-2xl overflow-hidden">
+            <div className="col-span-2 row-span-1 rounded-2xl bg-mist min-h-[150px] px-4 py-3 flex flex-col justify-center space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blush">
+                Flexible Scheduling
+              </span>
+              <p className="text-sm font-medium text-charcoal leading-snug">
+                Hourly to live-in coverage that adapts to your family&apos;s rhythm.
+              </p>
+            </div>
+            <div className="col-span-2 row-span-1 rounded-2xl overflow-hidden min-h-[150px]">
               <img src={IMG.loadingBags} alt="" className="h-full w-full object-cover" loading="lazy" />
             </div>
           </div>

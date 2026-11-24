@@ -27,13 +27,33 @@ const IMG = {
   reading: '/images/lifestyle/social-engagement-reading.webp',
   tablet: '/images/lifestyle/social-engagement-tablet.webp',
   meals: '/images/lifestyle/meal-preparation.webp',
+  liveIn: '/images/lifestyle/live-in-care.jpg',
 };
 
 const NAV_LINKS = [
   { href: '#services', label: 'SERVICES' },
+  { href: '#live-in-care', label: 'LIVE-IN CARE' },
   { href: '#caregivers', label: 'CAREGIVERS' },
   { href: '#approach', label: 'OUR APPROACH' },
   { href: '#consultation', label: 'CONTACT' },
+];
+
+const FOOTER_SERVICES = [
+  { href: '#live-in-care', label: 'Live-In Care' },
+  { href: '#services', label: 'Companionship' },
+  { href: '#services', label: 'Grocery Shopping' },
+  { href: '#services', label: 'Transportation & Errands' },
+  { href: '#services', label: 'Daily Living & Reminders' },
+  { href: '#services', label: 'Meal Preparation' },
+  { href: '#services', label: 'Light Housekeeping' },
+  { href: '#services', label: 'Respite Care' },
+];
+
+const LIVE_IN_HIGHLIGHTS = [
+  'Overnight presence for true 24/7 peace of mind',
+  'Meals, light housekeeping, and familiar daily routines',
+  'Gentle medication reminders and mobility support',
+  'Consistent caregiver matching for continuity of care',
 ];
 
 const CORE_CARDS = [
@@ -117,6 +137,13 @@ export default function App() {
     setSelectedServices((prev) =>
       prev.includes(service) ? prev.filter((item) => item !== service) : [...prev, service]
     );
+  };
+
+  const requestLiveInCare = () => {
+    setSelectedServices((prev) =>
+      prev.includes('Live-In Care') ? prev : [...prev.filter((s) => s !== 'Not Sure Yet'), 'Live-In Care']
+    );
+    setMobileMenuOpen(false);
   };
 
   const handleIntakeSubmit = async (e) => {
@@ -333,8 +360,56 @@ export default function App() {
         </div>
       </section>
 
+      {/* Live-In Care — featured charcoal spotlight */}
+      <section id="live-in-care" className="scroll-mt-24 py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-canvas">
+        <div className="max-w-7xl mx-auto bg-charcoal rounded-[28px] overflow-hidden shadow-float">
+          <div className="grid md:grid-cols-2 gap-0 items-stretch">
+            <div className="relative min-h-[320px] md:min-h-full aspect-[4/5] md:aspect-auto">
+              <img
+                src={IMG.liveIn}
+                alt="Sanara live-in caregiver tucking a blanket around a senior at home in the evening"
+                className="absolute inset-0 h-full w-full object-cover object-top"
+                loading="lazy"
+              />
+            </div>
+            <div className="p-8 md:p-12 lg:p-14 flex flex-col justify-center space-y-5 text-white">
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                  Most Requested
+                </span>
+                <span className="inline-flex items-center rounded-full bg-peach/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                  24/7 Peace of Mind
+                </span>
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                Live-In Care
+              </h2>
+              <p className="text-lg text-white/85 leading-relaxed">
+                Round-the-clock non-medical companionship so your loved one can age safely at home—day and night—with a consistent, vetted Sanara caregiver by their side.
+              </p>
+              <ul className="space-y-2.5 text-[15px] text-white/90">
+                {LIVE_IN_HIGHLIGHTS.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-blush shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#consultation"
+                onClick={requestLiveInCare}
+                className="inline-flex w-fit items-center gap-2 px-6 py-3.5 rounded-md cta-blush text-sm font-semibold transition-colors min-h-[48px]"
+              >
+                Request Live-In Care Plan
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Everyday Care cards + toggle */}
-      <section id="services" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-canvas">
+      <section id="services" className="scroll-mt-24 py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
@@ -509,6 +584,7 @@ export default function App() {
                 </label>
                 <div className="flex flex-wrap gap-3">
                   {[
+                    'Live-In Care',
                     'Companionship',
                     'Meal Preparation',
                     'Light Housekeeping',
@@ -610,8 +686,8 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-charcoal text-white/80 py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 border-b border-white/15 pb-10">
-            <div className="space-y-3">
+          <div className="flex flex-col lg:flex-row items-start justify-between gap-10 border-b border-white/15 pb-10">
+            <div className="space-y-3 max-w-md">
               <img
                 src="/sanara-logo.png"
                 alt="Sanara Home Care"
@@ -619,7 +695,7 @@ export default function App() {
                 loading="lazy"
               />
               <div className="font-serif text-2xl font-semibold text-white">Sanara Home Care</div>
-              <p className="text-base text-white/70 max-w-md">
+              <p className="text-base text-white/70">
                 Compassionate non-medical homemaker and companion care serving families across Windsor and Greater Hartford, Connecticut.
               </p>
               <div className="text-sm text-white/65 space-y-1 pt-2">
@@ -628,7 +704,19 @@ export default function App() {
                 <div>45 Strawberry Hill, Windsor, CT 06095</div>
               </div>
             </div>
-            <div className="text-sm text-white/65 space-y-1">
+            <div className="space-y-3">
+              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-blush">Services</div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-white/75">
+                {FOOTER_SERVICES.map((item) => (
+                  <li key={item.label}>
+                    <a href={item.href} className="hover:text-white transition-colors">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="text-sm text-white/65 space-y-1 lg:text-right">
               <div>NAICS 624120 • Registered with the Connecticut Department of Consumer Protection</div>
               <div>© {new Date().getFullYear()} Sanara Home Care LLC. All rights reserved.</div>
             </div>

@@ -138,7 +138,7 @@ export default function App() {
   return (
     <div id="top" className="min-h-screen bg-canvas text-slate antialiased">
       {/* Dual-tier header */}
-      <div className="bg-navy text-white text-sm">
+      <div className="bg-[#082447] text-white text-sm font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-medium tracking-wide">
             <MapPin className="w-3.5 h-3.5 text-white/80 shrink-0" />
@@ -155,7 +155,7 @@ export default function App() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 bg-white border-b border-border-cool shadow-sm">
+      <header className="sticky top-0 z-50 bg-[#FFFFFF] border-b border-border-cool shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] md:h-20 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center focus:outline-none shrink-0">
             <img
@@ -187,9 +187,9 @@ export default function App() {
           <div className="hidden md:flex items-center">
             <a
               href="#consultation"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md cta-crimson text-[13px] font-semibold tracking-[0.06em] uppercase transition-colors min-h-[44px]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-crimson hover:bg-crimson-hover text-white text-[13px] font-semibold tracking-[0.06em] uppercase transition-colors min-h-[44px]"
             >
-              Book Free Consultation
+              BOOK FREE CONSULTATION
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -221,9 +221,9 @@ export default function App() {
             <a
               href="#consultation"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-md cta-crimson text-[13px] font-semibold tracking-[0.06em] uppercase"
+              className="inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-md bg-crimson hover:bg-crimson-hover text-white text-[13px] font-semibold tracking-[0.06em] uppercase"
             >
-              Book Free Consultation
+              BOOK FREE CONSULTATION
             </a>
           </div>
         )}
@@ -248,7 +248,7 @@ export default function App() {
           <div className="max-w-xl md:max-w-[42%] space-y-6">
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold leading-[1.12] tracking-tight">
               <span className="block text-navy">Thoughtful, dignified support</span>
-              <span className="block text-crimson-accent italic font-normal">in the comfort of home.</span>
+              <span className="block text-crimson-accent italic font-medium">in the comfort of home.</span>
             </h1>
 
             <div className="flex items-center gap-3" aria-hidden="true">
@@ -257,7 +257,7 @@ export default function App() {
               <span className="h-px w-10 bg-crimson/40" />
             </div>
 
-            <p className="text-lg sm:text-xl text-slate leading-relaxed">
+            <p className="font-sans text-lg sm:text-xl text-slate leading-relaxed">
               Sanara Home Care pairs your loved one with warm, thoroughly vetted companions who bring calm,
               structure, and genuine connection to everyday living—giving families across Connecticut complete
               peace of mind.
@@ -266,10 +266,10 @@ export default function App() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <a
                 href="#consultation"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md cta-crimson text-base font-semibold transition-colors min-h-[52px]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-crimson hover:bg-crimson-hover text-white text-base font-semibold transition-colors min-h-[52px]"
               >
                 <CalendarCheck className="w-5 h-5" />
-                Book Free Consultation
+                BOOK FREE CONSULTATION
               </a>
               <a
                 href="#services"
@@ -293,17 +293,17 @@ export default function App() {
 
       {/* Overlapping navy 4-pillar bar */}
       <section className="relative z-10 px-4 sm:px-6 lg:px-8 -mt-14">
-        <div className="max-w-7xl mx-auto bg-navy rounded-2xl shadow-float px-5 sm:px-8 py-8 md:py-10">
+        <div className="max-w-7xl mx-auto bg-[#082447] rounded-2xl shadow-float px-5 sm:px-8 py-8 md:py-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
             {PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div key={pillar.title} className="flex flex-col items-start text-left gap-3">
                   <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-soft">
-                    <Icon className="w-5 h-5 text-crimson" strokeWidth={2.25} />
+                    <Icon className="w-5 h-5 text-[#C41E3A]" strokeWidth={2.25} />
                   </div>
                   <h3 className="font-serif text-lg font-semibold text-white leading-snug">{pillar.title}</h3>
-                  <p className="text-sm text-white/75 leading-relaxed">{pillar.description}</p>
+                  <p className="font-sans text-sm text-white/75 leading-relaxed">{pillar.description}</p>
                 </div>
               );
             })}
@@ -316,7 +316,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="max-w-3xl space-y-4 overflow-visible">
             <span className="text-sm font-semibold uppercase tracking-widest text-crimson-accent">
-              Our Services
+              OUR SERVICES
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-tight md:leading-snug py-1 overflow-visible">
               Tailored daily assistance designed around your loved one&apos;s{' '}
@@ -664,7 +664,7 @@ export default function App() {
                       onClick={() => setSelectedCareFor(person)}
                       className={`px-5 py-3 rounded-md text-base font-medium transition-all min-h-[48px] ${
                         selectedCareFor === person
-                          ? 'cta-crimson shadow-soft'
+                          ? 'bg-crimson hover:bg-crimson-hover text-white shadow-soft'
                           : 'bg-canvas border border-border-cool text-navy hover:bg-mist'
                       }`}
                     >
@@ -712,7 +712,7 @@ export default function App() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g., Nathalie Williams"
+                    placeholder="e.g., Jane Smith"
                     className="w-full px-4 py-3.5 rounded-md bg-canvas border border-border-cool text-lg text-navy focus:outline-none focus:ring-2 focus:ring-crimson/40 min-h-[52px]"
                   />
                 </div>
@@ -764,7 +764,7 @@ export default function App() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-md cta-crimson text-lg font-medium transition-colors min-h-[56px] disabled:opacity-70"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-md bg-crimson hover:bg-crimson-hover text-white text-lg font-medium transition-colors min-h-[56px] disabled:opacity-70"
               >
                 <span>{submitting ? 'Sending Request...' : 'Request Free Care Consultation'}</span>
                 <ArrowRight className="w-5 h-5" />
@@ -774,7 +774,7 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="bg-navy text-white/85 py-14 px-4 sm:px-6 lg:px-8">
+      <footer className="bg-[#082447] text-white/85 py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 border-b border-white/15 pb-10">
           <div className="space-y-3">
             <img

@@ -7,8 +7,13 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Lora"', 'Georgia', 'serif'],
+        sans: ['"Lato"', 'system-ui', 'sans-serif'],
+      },
+      fontWeight: {
+        // Keep heading scale at medium/semibold only (no 800/900)
+        medium: '500',
+        semibold: '600',
       },
       colors: {
         canvas: '#FAFAFB',
@@ -23,7 +28,7 @@ export default {
         slate: '#334155',
         ink: '#082447',
         'border-cool': 'rgba(8, 36, 71, 0.12)',
-        // Legacy aliases mapped to new palette (avoid broken classnames)
+        // Legacy aliases mapped to new palette
         sapphire: '#082447',
         cyan: '#C41E3A',
         emerald: '#C41E3A',

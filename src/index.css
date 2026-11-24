@@ -18,7 +18,7 @@
 
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Lato', system-ui, sans-serif;
     background-color: var(--canvas);
     color: var(--slate);
     scroll-behavior: smooth;
@@ -26,12 +26,14 @@
   }
 
   body {
+    font-family: 'Lato', system-ui, sans-serif;
     background-color: var(--canvas);
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-serif {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
     color: var(--ink);
   }
 

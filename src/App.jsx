@@ -483,62 +483,91 @@ export default function App() {
         </div>
       </section>
 
-      {/* Charcoal mosaic bento */}
-      <section id="approach" className="bg-charcoal py-20 md:py-28 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-5 text-white">
+      {/* Every Moment Matters — compact editorial mosaic */}
+      <section id="approach" className="bg-charcoal py-10 md:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-8 items-center lg:h-[360px]">
+          {/* Left — copy, CTA, dual trust cards */}
+          <div className="lg:col-span-5 flex flex-col justify-center space-y-4 text-white h-full">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blush">Our Approach</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white leading-tight">
               Every Moment Matters — Windsor & Hartford County
             </h2>
-            <p className="text-lg text-white/80 leading-relaxed">
+            <p className="text-base text-white/80 leading-relaxed">
               Providing compassionate, dignified non-medical homemaker and companion care tailored to families who want loved ones to thrive at home.
             </p>
             <a
               href="#consultation"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-md cta-blush text-sm font-semibold transition-colors"
+              className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-md cta-blush text-sm font-semibold transition-colors"
             >
               Book Free Consultation
               <ArrowRight className="w-4 h-4" />
             </a>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div className="rounded-xl bg-blush px-4 py-3 space-y-1">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal/70">
+                  The Sanara Promise
+                </span>
+                <p className="font-serif text-sm font-semibold text-charcoal leading-snug">
+                  Care that feels like family—vetted, consistent, and always non-medical.
+                </p>
+              </div>
+              <div className="rounded-xl bg-mist px-4 py-3 space-y-1">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blush">
+                  Flexible Scheduling
+                </span>
+                <p className="text-sm font-medium text-charcoal leading-snug">
+                  Hourly to live-in coverage that adapts to your family&apos;s rhythm.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-6 grid-rows-4 gap-3 min-h-[420px] md:min-h-[480px]">
-            <div className="col-span-3 row-span-2 rounded-2xl overflow-hidden min-h-[150px]">
-              <img src={IMG.reading} alt="" className="h-full w-full object-cover" loading="lazy" />
+          {/* Right — 2-over-3 landscape mosaic */}
+          <div className="lg:col-span-7 flex flex-col gap-2.5 h-full min-h-0">
+            <div className="grid grid-cols-2 gap-2.5 h-[160px] lg:h-[170px] shrink-0">
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={IMG.reading}
+                  alt=""
+                  className="h-full w-full object-cover object-[center_22%]"
+                  loading="lazy"
+                />
+              </div>
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={IMG.hydration}
+                  alt=""
+                  className="h-full w-full object-cover object-[center_18%]"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <div className="col-span-3 row-span-1 rounded-2xl overflow-hidden min-h-[150px]">
-              <img
-                src={IMG.hydration}
-                alt=""
-                className="h-full w-full object-cover object-[center_18%]"
-                loading="lazy"
-              />
-            </div>
-            <div className="col-span-3 row-span-1 rounded-2xl bg-blush min-h-[150px] px-5 py-4 flex flex-col justify-center space-y-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal/70">
-                The Sanara Promise
-              </span>
-              <p className="font-serif text-lg font-semibold text-charcoal leading-snug">
-                Care that feels like family—vetted, consistent, and always non-medical.
-              </p>
-            </div>
-            <div className="col-span-2 row-span-2 rounded-2xl overflow-hidden min-h-[150px]">
-              <img src={IMG.housekeeping} alt="" className="h-full w-full object-cover" loading="lazy" />
-            </div>
-            <div className="col-span-2 row-span-2 rounded-2xl overflow-hidden min-h-[150px]">
-              <img src={IMG.groceryProduce} alt="" className="h-full w-full object-cover" loading="lazy" />
-            </div>
-            <div className="col-span-2 row-span-1 rounded-2xl bg-mist min-h-[150px] px-4 py-3 flex flex-col justify-center space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blush">
-                Flexible Scheduling
-              </span>
-              <p className="text-sm font-medium text-charcoal leading-snug">
-                Hourly to live-in coverage that adapts to your family&apos;s rhythm.
-              </p>
-            </div>
-            <div className="col-span-2 row-span-1 rounded-2xl overflow-hidden min-h-[150px]">
-              <img src={IMG.loadingBags} alt="" className="h-full w-full object-cover" loading="lazy" />
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 h-[160px] lg:h-[170px] shrink-0">
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={IMG.housekeeping}
+                  alt=""
+                  className="h-full w-full object-cover object-top"
+                  loading="lazy"
+                />
+              </div>
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={IMG.groceryProduce}
+                  alt=""
+                  className="h-full w-full object-cover object-[center_30%]"
+                  loading="lazy"
+                />
+              </div>
+              <div className="col-span-2 md:col-span-1 rounded-2xl overflow-hidden">
+                <img
+                  src={IMG.loadingBags}
+                  alt=""
+                  className="h-full w-full object-cover object-[center_25%]"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </div>

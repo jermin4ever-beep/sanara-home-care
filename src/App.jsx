@@ -366,7 +366,7 @@ export default function App() {
       </section>
 
       {/* Everyday Care cards + toggle */}
-      <section id="services" className="scroll-mt-24 py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-canvas">
+      <section id="services" className="scroll-mt-24 pt-20 md:pt-28 pb-8 md:pb-10 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
@@ -401,7 +401,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-0">
             {visibleCards.map((card) => (
               <article
                 key={card.title}
@@ -436,7 +436,7 @@ export default function App() {
       </section>
 
       {/* Live-In Care — featured charcoal spotlight */}
-      <section id="live-in-care" className="scroll-mt-24 mt-12 md:mt-16 py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-canvas">
+      <section id="live-in-care" className="scroll-mt-24 mt-0 pt-0 pb-14 md:pb-16 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto bg-charcoal rounded-[28px] overflow-hidden shadow-float">
           <div className="grid md:grid-cols-2 gap-0 items-stretch">
             <div className="relative min-h-[320px] md:min-h-full aspect-[4/5] md:aspect-auto">

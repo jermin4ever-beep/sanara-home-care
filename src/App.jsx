@@ -299,7 +299,7 @@ export default function App() {
               </a>
             </div>
           </div>
-          <div className="relative min-h-[320px] lg:min-h-full">
+          <div className="relative min-h-[320px] sm:min-h-[420px] lg:min-h-full lg:h-full">
             <img
               src={IMG.sofa}
               alt="Sanara caregiver sharing a warm moment with a senior at home"

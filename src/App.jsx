@@ -275,8 +275,8 @@ export default function App() {
       </header>
 
       <section className="bg-charcoal">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 items-stretch min-h-[72vh] md:min-h-[78vh]">
-          <div className="flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-6 text-white">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 items-stretch lg:h-[560px]">
+          <div className="px-6 lg:pl-16 lg:pr-12 py-12 lg:py-16 flex flex-col justify-center space-y-6 text-white">
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold leading-[1.12] tracking-tight text-white">
               Care That Feels Like Home.
             </h1>
@@ -299,11 +299,11 @@ export default function App() {
               </a>
             </div>
           </div>
-          <div className="relative min-h-[320px] sm:min-h-[420px] lg:min-h-full lg:h-full">
+          <div className="relative w-full h-[380px] lg:h-full overflow-hidden">
             <img
               src={IMG.sofa}
               alt="Sanara caregiver sharing a warm moment with a senior at home"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
               loading="eager"
               fetchPriority="high"
             />

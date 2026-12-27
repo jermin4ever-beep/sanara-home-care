@@ -8,7 +8,7 @@ export default {
     extend: {
       fontFamily: {
         serif: ['"Lora"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Lato"', 'system-ui', 'sans-serif'],
       },
       colors: {
         charcoal: '#26313F',

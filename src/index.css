@@ -16,7 +16,7 @@
 
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Lato', system-ui, sans-serif;
     background-color: var(--canvas);
     color: var(--slate);
     scroll-behavior: smooth;
@@ -24,7 +24,7 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Lato', system-ui, sans-serif;
     background-color: var(--canvas);
     overflow-x: hidden;
   }
@@ -33,6 +33,10 @@
     font-family: 'Lora', Georgia, serif;
     font-weight: 600;
     color: var(--charcoal);
+  }
+
+  button, nav, a {
+    font-family: 'Lato', system-ui, sans-serif;
   }
 
   ::selection {
@@ -49,6 +53,15 @@
 
   .cta-blush:hover {
     background-color: var(--blush-hover);
+  }
+
+  .cta-peach {
+    background-color: var(--peach);
+    color: var(--charcoal);
+  }
+
+  .cta-peach:hover {
+    background-color: #efd0b8;
   }
 
   .hero-vignette {

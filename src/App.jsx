@@ -7,8 +7,6 @@ import {
   Menu,
   X,
   Phone,
-  Heart,
-  CalendarCheck
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 
@@ -55,6 +53,8 @@ const LIVE_IN_HIGHLIGHTS = [
   'Gentle medication reminders and mobility support',
   'Consistent caregiver matching for continuity of care',
 ];
+
+const CARD_BLOCKS = ['bg-peach', 'bg-mist', 'bg-[#F8E4DC]', 'bg-[#F8E8D4]'];
 
 const CORE_CARDS = [
   {
@@ -128,10 +128,12 @@ export default function App() {
     phone: '',
     email: '',
     town: '',
+    preferredSchedule: '',
     notes: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const toggleServicePill = (service) => {
     setSelectedServices((prev) =>
@@ -139,35 +141,55 @@ export default function App() {
     );
   };
 
-  const requestLiveInCare = () => {
+  const requestLiveInCare = (event) => {
+    event.preventDefault();
     setSelectedServices((prev) =>
       prev.includes('Live-In Care') ? prev : [...prev.filter((s) => s !== 'Not Sure Yet'), 'Live-In Care']
     );
     setMobileMenuOpen(false);
+    const target = document.getElementById('consultation');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const handleIntakeSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitError('');
+
+    const messageParts = [
+      selectedCareFor ? `Care for: ${selectedCareFor}` : '',
+      formData.town ? `Town / ZIP: ${formData.town}` : '',
+      formData.notes.trim(),
+    ].filter(Boolean);
+
     try {
-      if (supabase) {
-        await supabase.from('care_inquiries').insert([
-          {
-            care_for: selectedCareFor,
-            services_needed: selectedServices,
-            full_name: formData.name,
-            phone: formData.phone,
-            email: formData.email,
-            town: formData.town,
-            notes: formData.notes,
-          },
-        ]);
+      if (!supabase) {
+        throw new Error('Care inquiry service is not configured.');
       }
+
+      const { error } = await supabase.from('care_inquiries').insert([
+        {
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim() || null,
+          services: selectedServices,
+          preferred_schedule: formData.preferredSchedule.trim() || null,
+          message: messageParts.join('\n') || null,
+        },
+      ]);
+
+      if (error) {
+        throw error;
+      }
+
+      setSubmitted(true);
     } catch (err) {
-      console.error('Supabase log note:', err);
+      console.error('Care inquiry submit failed:', err);
+      setSubmitError('We could not send your request just now. Please call (860) 265-6211 and we will help right away.');
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
     }
   };
 
@@ -175,7 +197,6 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-canvas text-slate antialiased">
-      {/* Utility bar */}
       <div className="bg-charcoal text-white/90 text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 font-medium">
@@ -193,8 +214,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* Sticky editorial header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-border-cool">
+      <header className="sticky top-0 z-50 bg-white border-b border-border-cool">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] md:h-20 flex items-center justify-between gap-4">
           <a href="#top" className="shrink-0">
             <img
@@ -206,7 +226,7 @@ export default function App() {
             />
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-[12px] font-semibold tracking-[0.12em] text-charcoal">
+          <nav className="hidden lg:flex items-center gap-7 text-[12px] font-bold tracking-[0.14em] text-charcoal">
             {NAV_LINKS.map((link) => (
               <a key={link.label} href={link.href} className="hover:text-blush transition-colors py-2">
                 {link.label}
@@ -216,9 +236,9 @@ export default function App() {
 
           <a
             href="#consultation"
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full cta-blush text-[12px] font-semibold tracking-[0.08em] uppercase transition-colors min-h-[44px]"
+            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-sm cta-peach text-[12px] font-bold tracking-[0.06em] uppercase transition-colors min-h-[44px]"
           >
-            Book Consultation
+            Book Free Consultation
           </a>
 
           <button
@@ -238,7 +258,7 @@ export default function App() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2.5 text-[13px] font-semibold tracking-[0.1em] text-charcoal"
+                className="block py-2.5 text-[13px] font-bold tracking-[0.12em] text-charcoal"
               >
                 {link.label}
               </a>
@@ -246,73 +266,55 @@ export default function App() {
             <a
               href="#consultation"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex w-full items-center justify-center mt-2 px-5 py-3 rounded-full cta-blush text-[12px] font-semibold tracking-[0.08em] uppercase"
+              className="inline-flex w-full items-center justify-center mt-2 px-5 py-3 rounded-sm cta-peach text-[12px] font-bold tracking-[0.06em] uppercase"
             >
-              Book Consultation
+              Book Free Consultation
             </a>
           </div>
         )}
       </header>
 
-      {/* Full-bleed charcoal hero */}
-      <section className="relative overflow-hidden bg-charcoal min-h-[78vh] md:min-h-[86vh] flex items-center">
-        <div className="absolute inset-0">
-          <img
-            src={IMG.sofa}
-            alt="Sanara caregiver sharing a warm moment with a senior at home"
-            className="absolute inset-0 h-full w-full object-cover object-[68%_center] fade-cross-a"
-            loading="eager"
-            fetchPriority="high"
-          />
-          <img
-            src={IMG.cane}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-[70%_center] fade-cross-b"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 hero-vignette" />
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 w-full">
-          <div className="max-w-xl space-y-6 text-white">
+      <section className="bg-charcoal">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 items-stretch min-h-[72vh] md:min-h-[78vh]">
+          <div className="flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-6 text-white">
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold leading-[1.12] tracking-tight text-white">
-              Care That Feels Like Home
+              Care That Feels Like Home.
             </h1>
-            <div className="flex items-center gap-3" aria-hidden="true">
-              <span className="h-px w-10 bg-blush/50" />
-              <Heart className="w-4 h-4 text-blush fill-blush" />
-              <span className="h-px w-10 bg-blush/50" />
-            </div>
-            <p className="text-lg sm:text-xl text-white/85 leading-relaxed">
+            <p className="text-lg sm:text-xl text-white/85 leading-relaxed max-w-xl">
               Providing compassionate, dignified non-medical homemaker and companion care tailored to Windsor and Hartford County families.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
                 href="#consultation"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md cta-blush text-base font-semibold min-h-[52px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm cta-blush text-base font-bold min-h-[52px] transition-colors"
               >
-                <CalendarCheck className="w-5 h-5" />
                 Request a Custom Care Plan
               </a>
               <a
                 href="#approach"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-white/35 text-white text-base font-semibold hover:bg-white/10 min-h-[52px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm border border-white/35 text-white text-base font-bold hover:bg-white/10 min-h-[52px] transition-colors"
               >
                 Explore Our Approach
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
+          <div className="relative min-h-[320px] lg:min-h-full">
+            <img
+              src={IMG.sofa}
+              alt="Sanara caregiver sharing a warm moment with a senior at home"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
         </div>
       </section>
 
-      {/* Uniform Standard — 12-col split, no absolute float */}
-      <section id="caregivers" className="bg-gradient-to-b from-white from-50% to-charcoal to-50% lg:bg-[linear-gradient(to_right,#FFFFFF_0%,#FFFFFF_50%,#26313F_50%,#26313F_100%)]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-          {/* Left — white */}
+      <section id="caregivers" className="bg-gradient-to-b from-white from-50% to-charcoal to-50% lg:bg-[linear-gradient(to_right,#FFFFFF_0%,#FFFFFF_50%,#26313F_50%,#26313F_100%)] overflow-visible">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-8 px-4 sm:px-6 lg:px-8 py-14 md:py-20">
           <div className="lg:col-span-4 order-1 bg-white lg:bg-transparent px-2 sm:px-4 lg:px-2 py-6 lg:py-10 flex flex-col justify-center space-y-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blush">Active Support</span>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Active Support</span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
               Active, Hands-On Support
             </h2>
@@ -321,31 +323,29 @@ export default function App() {
             </p>
             <a
               href="#services"
-              className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-md cta-blush text-sm font-semibold transition-colors"
+              className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-sm cta-blush text-sm font-bold transition-colors"
             >
               Explore Services
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 
-          {/* Center — walker photo in its own column */}
           <div className="lg:col-span-4 order-2 flex justify-center">
             <div className="w-full max-w-[320px] aspect-[3/4] rounded-2xl overflow-hidden shadow-float border-4 border-white">
               <img
                 src={IMG.walker}
                 alt="Sanara caregiver assisting a senior with a walker outdoors"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-top"
                 loading="lazy"
               />
             </div>
           </div>
 
-          {/* Right — charcoal / Uniform Standard (fully visible) */}
-          <div className="lg:col-span-4 order-3 bg-charcoal lg:bg-transparent rounded-2xl lg:rounded-none px-6 sm:px-8 lg:px-2 py-10 lg:py-10 flex flex-col justify-center space-y-5 text-white">
+          <div className="lg:col-span-4 order-3 bg-charcoal lg:bg-transparent rounded-2xl lg:rounded-none px-6 sm:px-8 lg:px-2 py-10 lg:py-10 flex flex-col justify-center space-y-5 text-white overflow-visible">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
               The Sanara Uniform Standard
             </h2>
-            <div className="inline-flex w-fit items-center gap-2 rounded-md bg-blush px-4 py-2 text-sm font-semibold text-charcoal">
+            <div className="inline-flex w-fit items-center gap-2 rounded-md bg-blush px-4 py-2 text-sm font-bold text-charcoal">
               <ShieldCheck className="w-4 h-4" />
               100% Vetted & Photo ID Verified
             </div>
@@ -365,12 +365,11 @@ export default function App() {
         </div>
       </section>
 
-      {/* Everyday Care cards + toggle */}
       <section id="services" className="scroll-mt-24 pt-20 md:pt-28 pb-8 md:pb-10 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blush">Everyday Care</span>
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Everyday Care</span>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
                 Thoughtful non-medical support for daily living
               </h2>
@@ -383,7 +382,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setServiceTab('core')}
-                className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+                className={`px-4 py-2.5 rounded-full text-sm font-bold transition-colors ${
                   serviceTab === 'core' ? 'bg-charcoal text-white' : 'text-charcoal hover:bg-mist'
                 }`}
               >
@@ -392,7 +391,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setServiceTab('more')}
-                className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+                className={`px-4 py-2.5 rounded-full text-sm font-bold transition-colors ${
                   serviceTab === 'more' ? 'bg-charcoal text-white' : 'text-charcoal hover:bg-mist'
                 }`}
               >
@@ -402,7 +401,7 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-0">
-            {visibleCards.map((card) => (
+            {visibleCards.map((card, index) => (
               <article
                 key={card.title}
                 className="group bg-white rounded-2xl overflow-hidden shadow-soft card-blush-edge flex flex-col"
@@ -411,19 +410,19 @@ export default function App() {
                   <img
                     src={card.image}
                     alt=""
-                    className="img-zoom absolute inset-0 h-full w-full object-cover"
+                    className="img-zoom absolute inset-0 h-full w-full object-cover object-top"
                     loading="lazy"
                   />
                 </div>
-                <div className="p-5 space-y-2.5 flex-1 flex flex-col">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blush">
+                <div className={`p-5 space-y-2.5 flex-1 flex flex-col ${CARD_BLOCKS[index % CARD_BLOCKS.length]}`}>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-blush">
                     {card.label}
                   </span>
                   <h3 className="font-serif text-xl font-semibold text-charcoal">{card.title}</h3>
                   <p className="text-sm text-slate leading-relaxed flex-1">{card.description}</p>
                   <a
                     href="#consultation"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal hover:text-blush transition-colors pt-2"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-charcoal hover:text-blush transition-colors pt-2"
                   >
                     Learn more
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -435,7 +434,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Live-In Care — featured charcoal spotlight */}
       <section id="live-in-care" className="scroll-mt-24 mt-0 pt-0 pb-14 md:pb-16 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto bg-charcoal rounded-[28px] overflow-hidden shadow-float">
           <div className="grid md:grid-cols-2 gap-0 items-stretch">
@@ -449,10 +447,10 @@ export default function App() {
             </div>
             <div className="p-8 md:p-12 lg:p-14 flex flex-col justify-center space-y-5 text-white">
               <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-charcoal">
                   Most Requested
                 </span>
-                <span className="inline-flex items-center rounded-full bg-peach/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                <span className="inline-flex items-center rounded-full bg-peach/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-charcoal">
                   24/7 Peace of Mind
                 </span>
               </div>
@@ -473,22 +471,19 @@ export default function App() {
               <a
                 href="#consultation"
                 onClick={requestLiveInCare}
-                className="inline-flex w-fit items-center gap-2 px-6 py-3.5 rounded-md cta-blush text-sm font-semibold transition-colors min-h-[48px]"
+                className="inline-flex w-fit items-center gap-2 px-6 py-3.5 rounded-sm cta-blush text-sm font-bold transition-colors min-h-[48px]"
               >
-                Request Live-In Care Plan
-                <ArrowRight className="w-4 h-4" />
+                Request Live-In Care Plan →
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Every Moment Matters — compact editorial mosaic */}
       <section id="approach" className="bg-charcoal py-10 md:py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-8 items-center lg:h-[360px]">
-          {/* Left — copy, CTA, dual trust cards */}
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-4 text-white h-full">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blush">Our Approach</span>
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="lg:col-span-5 flex flex-col justify-center space-y-4 text-white">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Our Approach</span>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white leading-tight">
               Every Moment Matters — Windsor & Hartford County
             </h2>
@@ -497,7 +492,7 @@ export default function App() {
             </p>
             <a
               href="#consultation"
-              className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-md cta-blush text-sm font-semibold transition-colors"
+              className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-sm cta-blush text-sm font-bold transition-colors"
             >
               Book Free Consultation
               <ArrowRight className="w-4 h-4" />
@@ -505,7 +500,7 @@ export default function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="rounded-xl bg-blush px-4 py-3 space-y-1">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal/70">
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal/70">
                   The Sanara Promise
                 </span>
                 <p className="font-serif text-sm font-semibold text-charcoal leading-snug">
@@ -513,7 +508,7 @@ export default function App() {
                 </p>
               </div>
               <div className="rounded-xl bg-mist px-4 py-3 space-y-1">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blush">
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-blush">
                   Flexible Scheduling
                 </span>
                 <p className="text-sm font-medium text-charcoal leading-snug">
@@ -523,28 +518,27 @@ export default function App() {
             </div>
           </div>
 
-          {/* Right — 2-over-3 landscape mosaic */}
-          <div className="lg:col-span-7 flex flex-col gap-2.5 h-full min-h-0">
-            <div className="grid grid-cols-2 gap-2.5 h-[160px] lg:h-[170px] shrink-0">
-              <div className="rounded-2xl overflow-hidden">
+          <div className="lg:col-span-7 flex flex-col gap-2.5">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-2xl overflow-hidden h-[155px] sm:h-[175px]">
                 <img
                   src={IMG.reading}
                   alt=""
-                  className="h-full w-full object-cover object-[center_22%]"
+                  className="h-full w-full object-cover object-[center_15%]"
                   loading="lazy"
                 />
               </div>
-              <div className="rounded-2xl overflow-hidden">
+              <div className="rounded-2xl overflow-hidden h-[155px] sm:h-[175px]">
                 <img
                   src={IMG.hydration}
                   alt=""
-                  className="h-full w-full object-cover object-[center_18%]"
+                  className="h-full w-full object-cover object-[center_15%]"
                   loading="lazy"
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 h-[160px] lg:h-[170px] shrink-0">
-              <div className="rounded-2xl overflow-hidden">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+              <div className="rounded-2xl overflow-hidden h-[135px] sm:h-[150px]">
                 <img
                   src={IMG.housekeeping}
                   alt=""
@@ -552,19 +546,19 @@ export default function App() {
                   loading="lazy"
                 />
               </div>
-              <div className="rounded-2xl overflow-hidden">
+              <div className="rounded-2xl overflow-hidden h-[135px] sm:h-[150px]">
                 <img
                   src={IMG.groceryProduce}
                   alt=""
-                  className="h-full w-full object-cover object-[center_30%]"
+                  className="h-full w-full object-cover object-[center_18%]"
                   loading="lazy"
                 />
               </div>
-              <div className="col-span-2 md:col-span-1 rounded-2xl overflow-hidden">
+              <div className="col-span-2 md:col-span-1 rounded-2xl overflow-hidden h-[135px] sm:h-[150px]">
                 <img
                   src={IMG.loadingBags}
                   alt=""
-                  className="h-full w-full object-cover object-[center_25%]"
+                  className="h-full w-full object-cover object-top"
                   loading="lazy"
                 />
               </div>
@@ -573,8 +567,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Intake form — logic unchanged */}
-      <section id="consultation" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-canvas">
+      <section id="consultation" className="scroll-mt-24 py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-4xl mx-auto rounded-[28px] bg-white border border-border-cool shadow-soft p-8 sm:p-12">
           {submitted ? (
             <div className="text-center py-12 space-y-5">
@@ -590,7 +583,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="px-6 py-3 rounded-md border border-border-cool text-base font-medium hover:bg-mist"
+                className="px-6 py-3 rounded-sm border border-border-cool text-base font-medium hover:bg-mist"
               >
                 Send Another Inquiry
               </button>
@@ -598,7 +591,7 @@ export default function App() {
           ) : (
             <form onSubmit={handleIntakeSubmit} className="space-y-8">
               <div className="space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blush">
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">
                   30-Second Care Inquiry
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
@@ -610,7 +603,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3">
-                <label className="block text-base font-semibold text-charcoal">
+                <label className="block text-base font-bold text-charcoal">
                   1. Who are you seeking care for?
                 </label>
                 <div className="flex flex-wrap gap-3">
@@ -632,7 +625,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3">
-                <label className="block text-base font-semibold text-charcoal">
+                <label className="block text-base font-bold text-charcoal">
                   2. What kind of support would be most helpful? (Select all that apply)
                 </label>
                 <div className="flex flex-wrap gap-3">
@@ -698,6 +691,16 @@ export default function App() {
                   />
                 </div>
                 <div>
+                  <label className="block text-base font-medium text-charcoal mb-2">Preferred Schedule</label>
+                  <input
+                    type="text"
+                    value={formData.preferredSchedule}
+                    onChange={(e) => setFormData({ ...formData, preferredSchedule: e.target.value })}
+                    placeholder="e.g., weekday mornings, overnight, live-in"
+                    className="w-full px-4 py-3.5 rounded-md bg-canvas border border-border-cool text-lg text-charcoal focus:outline-none focus:ring-2 focus:ring-blush/50 min-h-[52px]"
+                  />
+                </div>
+                <div className="sm:col-span-2">
                   <label className="block text-base font-medium text-charcoal mb-2">Connecticut Town / Zip Code</label>
                   <input
                     type="text"
@@ -718,15 +721,21 @@ export default function App() {
                   rows={4}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="Schedule preferences, daily routines, or questions for your care coordinator"
+                  placeholder="Daily routines, care needs, or questions for your care coordinator"
                   className="w-full px-4 py-3.5 rounded-md bg-canvas border border-border-cool text-lg text-charcoal focus:outline-none focus:ring-2 focus:ring-blush/50 resize-y"
                 />
               </div>
 
+              {submitError && (
+                <p className="text-sm font-medium text-charcoal bg-peach px-4 py-3 rounded-md" role="alert">
+                  {submitError}
+                </p>
+              )}
+
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-md cta-blush text-lg font-medium transition-colors min-h-[56px] disabled:opacity-70"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-sm cta-blush text-lg font-bold transition-colors min-h-[56px] disabled:opacity-70"
               >
                 <span>{submitting ? 'Sending Request...' : 'Request Free Care Consultation'}</span>
                 <ArrowRight className="w-5 h-5" />
@@ -736,7 +745,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="bg-charcoal text-white/80 py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col lg:flex-row items-start justify-between gap-10 border-b border-white/15 pb-10">
@@ -758,7 +766,7 @@ export default function App() {
               </div>
             </div>
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-blush">Services</div>
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-blush">Services</div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-white/75">
                 {FOOTER_SERVICES.map((item) => (
                   <li key={item.label}>
@@ -775,7 +783,7 @@ export default function App() {
             </div>
           </div>
           <p className="text-xs text-white/50 leading-relaxed max-w-4xl">
-            Illustrative visuals — photography depicts representative care scenarios and may feature models. Sanara Home Care provides non-medical homemaker and companion services only.
+            Lifestyle photographs are illustrative and do not depict actual employees or clients. Sanara Home Care provides non-medical homemaker and companion services only.
           </p>
         </div>
       </footer>

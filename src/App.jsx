@@ -125,7 +125,7 @@ const MORE_CARDS = [
     description:
       'Safe, dependable non-medical transportation and bedside-to-front-door escort after outpatient surgery, dental procedures, colonoscopies, or hospital discharges—plus optional settling-in companionship at home.',
     highlights: [
-      'Pickup from surgical centers, clinics, or hospitals (fulfilling the “responsible adult” discharge requirement)',
+      'Pickup from surgical centers, clinics, or hospitals (can help meet the “responsible adult” discharge requirement)',
       'Door-to-door escort safely into the home',
       'Optional post-discharge comfort support (light meal prep, pharmacy pickup, hydration reminders, and companionship for the first few hours home)',
     ],

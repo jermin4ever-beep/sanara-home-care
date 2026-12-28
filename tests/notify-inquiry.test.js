@@ -87,6 +87,17 @@ test('sends the inquiry through Resend to the fixed recipient', async () => {
   }
 });
 
+test('includes the Post-Procedure Escort service in the email', async () => {
+  const response = await handler.fetch(
+    webhook({ ...baseRecord, services: ['Companionship', 'Post-Procedure Escort'] }),
+  );
+  assert.equal(response.status, 200);
+
+  const email = sentEmail();
+  assert.ok(email.html.includes('<li>Post-Procedure Escort</li>'));
+  assert.ok(email.text.includes('Services: Companionship, Post-Procedure Escort'));
+});
+
 test('uses RESEND_FROM_EMAIL when configured', async () => {
   process.env.RESEND_FROM_EMAIL = 'Sanara <alerts@mail.sanarahomecare.com>';
   await handler.fetch(webhook());

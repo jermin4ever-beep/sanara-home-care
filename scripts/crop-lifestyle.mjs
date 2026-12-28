@@ -183,6 +183,7 @@ const ASSIGNMENTS = [
   { out: 'grocery-shopping-produce.webp', src: '01a20ebc-1afb-70a9-8568-e9b29849eb0d.jpg', panel: 3 },
   { out: 'transportation-car-assist.webp', src: '01a20ebc-1a95-7ab8-ad6b-5561e0a7a047.jpg', panel: 2 },
   { out: 'transportation-loading-bags.webp', src: '01a20ebc-1b31-73c0-9979-b1a68f46dbd2.jpg', panel: 2 },
+  { out: 'post-procedure-escort.webp', src: '01a20ebc-1afb-70a9-8568-e9b29849eb0d.jpg', panel: 2 },
   { out: 'medication-reminders.webp', src: '01a20ebc-1b6a-70e9-b6bd-ae3b25326b40.jpg', panel: 2 },
   { out: 'daily-living-housekeeping.webp', src: '01a20ebc-1b6a-70e9-b6bd-ae3b25326b40.jpg', panel: 5 },
   { out: 'daily-living-hydration.webp', src: '01a20ebc-1ac7-774b-9488-3bdd6580553d.jpg', panel: 2 },

@@ -26,6 +26,7 @@ const IMG = {
   tablet: '/images/lifestyle/social-engagement-tablet.webp',
   meals: '/images/lifestyle/meal-preparation.webp',
   liveIn: '/images/lifestyle/live-in-care.jpg',
+  postProcedure: '/images/lifestyle/post-procedure-escort.webp',
 };
 
 const NAV_LINKS = [
@@ -45,6 +46,7 @@ const FOOTER_SERVICES = [
   { href: '#services', label: 'Meal Preparation' },
   { href: '#services', label: 'Light Housekeeping' },
   { href: '#services', label: 'Respite Care' },
+  { href: '#services', label: 'Post-Procedure Escort', tab: 'more' },
 ];
 
 const LIVE_IN_HIGHLIGHTS = [
@@ -116,6 +118,19 @@ const MORE_CARDS = [
     description:
       'Dependable short-term or recurring coverage so family caregivers can rest, work, or travel with peace of mind.',
   },
+  {
+    image: IMG.postProcedure,
+    label: 'Recovery Support',
+    title: 'Post-Procedure Escort & Recovery Support',
+    description:
+      'Safe, dependable non-medical transportation and bedside-to-front-door escort after outpatient surgery, dental procedures, colonoscopies, or hospital discharges—plus optional settling-in companionship at home.',
+    highlights: [
+      'Pickup from surgical centers, clinics, or hospitals (fulfilling the “responsible adult” discharge requirement)',
+      'Door-to-door escort safely into the home',
+      'Optional post-discharge comfort support (light meal prep, pharmacy pickup, hydration reminders, and companionship for the first few hours home)',
+    ],
+    intakeOption: 'Post-Procedure Escort',
+  },
 ];
 
 export default function App() {
@@ -141,10 +156,10 @@ export default function App() {
     );
   };
 
-  const requestLiveInCare = (event) => {
+  const requestService = (event, service) => {
     event.preventDefault();
     setSelectedServices((prev) =>
-      prev.includes('Live-In Care') ? prev : [...prev.filter((s) => s !== 'Not Sure Yet'), 'Live-In Care']
+      prev.includes(service) ? prev : [...prev.filter((s) => s !== 'Not Sure Yet'), service]
     );
     setMobileMenuOpen(false);
     const target = document.getElementById('consultation');
@@ -404,13 +419,21 @@ export default function App() {
             {visibleCards.map((card, index) => (
               <article
                 key={card.title}
-                className="group bg-white rounded-2xl overflow-hidden shadow-soft card-blush-edge flex flex-col"
+                className={`group bg-white rounded-2xl overflow-hidden shadow-soft card-blush-edge flex flex-col ${
+                  card.highlights ? 'col-span-full lg:flex-row' : ''
+                }`}
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-mist">
+                <div
+                  className={`relative aspect-[4/3] overflow-hidden bg-mist ${
+                    card.highlights ? 'sm:aspect-[2/1] lg:aspect-auto lg:w-2/5 lg:shrink-0' : ''
+                  }`}
+                >
                   <img
                     src={card.image}
                     alt=""
-                    className="img-zoom absolute inset-0 h-full w-full object-cover object-top"
+                    className={`img-zoom absolute inset-0 h-full w-full object-cover object-top ${
+                      card.highlights ? 'lg:object-[20%_top]' : ''
+                    }`}
                     loading="lazy"
                   />
                 </div>
@@ -419,9 +442,20 @@ export default function App() {
                     {card.label}
                   </span>
                   <h3 className="font-serif text-xl font-semibold text-charcoal">{card.title}</h3>
-                  <p className="text-sm text-slate leading-relaxed flex-1">{card.description}</p>
+                  <p className={`text-sm text-slate leading-relaxed ${card.highlights ? '' : 'flex-1'}`}>{card.description}</p>
+                  {card.highlights && (
+                    <ul className="space-y-2 text-sm text-slate leading-relaxed flex-1">
+                      {card.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-blush shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <a
                     href="#consultation"
+                    onClick={card.intakeOption ? (event) => requestService(event, card.intakeOption) : undefined}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-charcoal hover:text-blush transition-colors pt-2"
                   >
                     Learn more
@@ -470,7 +504,7 @@ export default function App() {
               </ul>
               <a
                 href="#consultation"
-                onClick={requestLiveInCare}
+                onClick={(event) => requestService(event, 'Live-In Care')}
                 className="inline-flex w-fit items-center gap-2 px-6 py-3.5 rounded-sm cta-blush text-sm font-bold transition-colors min-h-[48px]"
               >
                 Request Live-In Care Plan →
@@ -635,6 +669,7 @@ export default function App() {
                     'Meal Preparation',
                     'Light Housekeeping',
                     'Errands & Transportation',
+                    'Post-Procedure Escort',
                     'Respite Care',
                     'Not Sure Yet',
                   ].map((service) => {
@@ -770,7 +805,11 @@ export default function App() {
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-white/75">
                 {FOOTER_SERVICES.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} className="hover:text-white transition-colors">
+                    <a
+                      href={item.href}
+                      onClick={item.tab ? () => setServiceTab(item.tab) : undefined}
+                      className="hover:text-white transition-colors"
+                    >
                       {item.label}
                     </a>
                   </li>

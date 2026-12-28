@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ShieldCheck,
   CheckCircle2,
   MapPin,
   ArrowRight,
@@ -10,134 +9,119 @@ import {
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 
+const BRAND = 'Sanara Care Concierge & Counseling';
+const TAGLINE = 'Private Care Management, Nursing Education & Mental Health Counseling';
+
 const IMG = {
   sofa: '/images/lifestyle/companionship-sofa.webp',
   mug: '/images/lifestyle/companionship-mug.webp',
-  cane: '/images/lifestyle/outdoor-mobility-cane.webp',
-  walker: '/images/lifestyle/outdoor-mobility-walker.webp',
-  groceryCart: '/images/lifestyle/grocery-shopping-cart.webp',
-  groceryProduce: '/images/lifestyle/grocery-shopping-produce.webp',
-  carAssist: '/images/lifestyle/transportation-car-assist.webp',
-  loadingBags: '/images/lifestyle/transportation-loading-bags.webp',
   meds: '/images/lifestyle/medication-reminders.webp',
-  housekeeping: '/images/lifestyle/daily-living-housekeeping.webp',
-  hydration: '/images/lifestyle/daily-living-hydration.webp',
   reading: '/images/lifestyle/social-engagement-reading.webp',
   tablet: '/images/lifestyle/social-engagement-tablet.webp',
-  meals: '/images/lifestyle/meal-preparation.webp',
-  liveIn: '/images/lifestyle/live-in-care.jpg',
-  postProcedure: '/images/lifestyle/post-procedure-escort.webp',
+  evening: '/images/lifestyle/live-in-care.jpg',
 };
 
 const NAV_LINKS = [
   { href: '#services', label: 'SERVICES' },
-  { href: '#live-in-care', label: 'LIVE-IN CARE' },
-  { href: '#caregivers', label: 'CAREGIVERS' },
+  { href: '#about', label: 'ABOUT' },
   { href: '#approach', label: 'OUR APPROACH' },
   { href: '#consultation', label: 'CONTACT' },
 ];
 
-const FOOTER_SERVICES = [
-  { href: '#live-in-care', label: 'Live-In Care' },
-  { href: '#services', label: 'Companionship' },
-  { href: '#services', label: 'Grocery Shopping' },
-  { href: '#services', label: 'Transportation & Errands' },
-  { href: '#services', label: 'Daily Living & Reminders' },
-  { href: '#services', label: 'Meal Preparation' },
-  { href: '#services', label: 'Light Housekeeping' },
-  { href: '#services', label: 'Respite Care' },
-  { href: '#services', label: 'Post-Procedure Escort', tab: 'more' },
+const SERVICE_OPTIONS = [
+  'Care Coordination & Concierge',
+  'Nursing & Health Education',
+  'Mental Health Counseling',
+  'Integrated Care & Counseling Package',
+  'Intensive Support Package',
 ];
 
-const LIVE_IN_HIGHLIGHTS = [
-  'Overnight presence for true 24/7 peace of mind',
-  'Meals, light housekeeping, and familiar daily routines',
-  'Gentle medication reminders and mobility support',
-  'Consistent caregiver matching for continuity of care',
-];
-
-const CARD_BLOCKS = ['bg-peach', 'bg-mist', 'bg-[#F8E4DC]', 'bg-[#F8E8D4]'];
-
-const CORE_CARDS = [
+const TIERS = [
   {
     image: IMG.tablet,
-    label: 'Companionship',
-    title: 'At-Home Companionship',
-    description:
-      'Warm conversation, shared routines, and genuine presence that help loved ones feel connected and secure at home.',
-  },
-  {
-    image: IMG.groceryCart,
-    label: 'Errands',
-    title: 'Grocery Shopping',
-    description:
-      'Accompanied shopping and thoughtful produce selections so kitchens stay stocked with familiar, nourishing favorites.',
-  },
-  {
-    image: IMG.carAssist,
-    label: 'Mobility',
-    title: 'Transportation & Errands',
-    description:
-      'Door-through-door support for appointments, pharmacy stops, and community outings across Hartford County.',
-  },
-  {
-    image: IMG.meds,
-    label: 'Daily Living',
-    title: 'Daily Living & Reminders',
-    description:
-      'Gentle medication reminders, hydration cues, and steady routines that support aging in place with dignity.',
-  },
-];
-
-const MORE_CARDS = [
-  {
-    image: IMG.meals,
-    label: 'Nourishment',
-    title: 'Meal Preparation',
-    description:
-      'Fresh, wholesome home-cooked meals tailored to dietary preferences, cultural favorites, and physician-recommended plans.',
-  },
-  {
-    image: IMG.housekeeping,
-    label: 'Homemaker',
-    title: 'Light Housekeeping',
-    description:
-      'Keeping the home sanctuary tidy, organized, and hazard-free without disrupting cherished personal routines.',
+    alt: 'A care professional and an older adult looking at a tablet together',
+    // Extra height pushes the collage seam along this file's bottom edge out of frame.
+    imageClass: 'h-[106%] object-[60%_top]',
+    block: 'bg-peach',
+    label: 'Tier 1',
+    title: 'Care Coordination & Concierge',
+    description: 'Steady, organized help with the medical and practical details of care.',
+    features: [
+      'Weekly check-ins',
+      'Doctor appointment scheduling',
+      'Medication and nursing education',
+      'Delivery coordination',
+      'Vetting and managing external home care aides',
+    ],
+    intakeOption: 'Care Coordination & Concierge',
   },
   {
     image: IMG.reading,
-    label: 'Engagement',
-    title: 'Social Engagement',
-    description:
-      'Reading together, hobbies, cognitive games, and joyful companionship that prevent isolation and lift spirits.',
-  },
-  {
-    image: IMG.walker,
-    label: 'Respite',
-    title: 'Flexible Respite Care',
-    description:
-      'Dependable short-term or recurring coverage so family caregivers can rest, work, or travel with peace of mind.',
-  },
-  {
-    image: IMG.postProcedure,
-    label: 'Recovery Support',
-    title: 'Post-Procedure Escort & Recovery Support',
-    description:
-      'Safe, dependable non-medical transportation and bedside-to-front-door escort after outpatient surgery, dental procedures, colonoscopies, or hospital discharges—plus optional settling-in companionship at home.',
-    highlights: [
-      'Pickup from surgical centers, clinics, or hospitals (can help meet the “responsible adult” discharge requirement)',
-      'Door-to-door escort safely into the home',
-      'Optional post-discharge comfort support (light meal prep, pharmacy pickup, hydration reminders, and companionship for the first few hours home)',
+    alt: 'An older adult and a care professional smiling over a book',
+    imageClass: 'h-full object-[35%_top]',
+    block: 'bg-mist',
+    label: 'Tier 2',
+    title: 'Integrated Care & Counseling',
+    description: 'Care coordination and emotional support, planned together.',
+    features: [
+      'Everything in Care Coordination & Concierge',
+      'Weekly 1-on-1 mental health counseling',
     ],
-    intakeOption: 'Post-Procedure Escort',
+    intakeOption: 'Integrated Care & Counseling Package',
+  },
+  {
+    image: IMG.evening,
+    alt: 'A care professional settling a blanket over an older adult in an armchair',
+    imageClass: 'h-full object-top',
+    block: 'bg-[#F8E4DC]',
+    label: 'Tier 3',
+    title: 'Intensive Support',
+    description: 'Closer involvement when needs are changing quickly.',
+    features: [
+      'Priority care coordination',
+      'Complex care transitions, such as post-hospital discharge',
+      'Family updates',
+      'Up to twice-weekly mental health counseling',
+    ],
+    intakeOption: 'Intensive Support Package',
+  },
+];
+
+const TIER_OPTIONS = TIERS.map((tier) => tier.intakeOption);
+
+const PRACTICE_AREAS = [
+  {
+    title: 'Private Care Management',
+    description: 'Medical appointments, care coordination, and vetting of outside aides.',
+  },
+  {
+    title: 'Nursing Education',
+    description: 'Clear teaching about medications, health conditions, and what comes next.',
+  },
+  {
+    title: 'Mental Health Counseling',
+    description: '1-on-1 support for anxiety, depression, and life transitions.',
+  },
+];
+
+const FOOTER_SERVICES = [
+  ...TIERS.map((tier) => ({ href: '#services', label: tier.title })),
+  {
+    href: '#consultation',
+    label: 'Nursing & Health Education',
+    intakeOption: 'Nursing & Health Education',
+  },
+  {
+    href: '#consultation',
+    label: 'Mental Health Counseling',
+    intakeOption: 'Mental Health Counseling',
   },
 ];
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [serviceTab, setServiceTab] = useState('core');
   const [selectedCareFor, setSelectedCareFor] = useState('My Parent');
-  const [selectedServices, setSelectedServices] = useState(['Companionship']);
+  const [selectedServices, setSelectedServices] = useState(['Care Coordination & Concierge']);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -158,9 +142,13 @@ export default function App() {
 
   const requestService = (event, service) => {
     event.preventDefault();
-    setSelectedServices((prev) =>
-      prev.includes(service) ? prev : [...prev.filter((s) => s !== 'Not Sure Yet'), service]
-    );
+    // Tiers are alternatives, so choosing one replaces any other tier already selected.
+    setSelectedServices((prev) => {
+      const kept = TIER_OPTIONS.includes(service)
+        ? prev.filter((item) => !TIER_OPTIONS.includes(item))
+        : prev.filter((item) => item !== service);
+      return [...kept, service];
+    });
     setMobileMenuOpen(false);
     const target = document.getElementById('consultation');
     if (target) {
@@ -208,8 +196,6 @@ export default function App() {
     }
   };
 
-  const visibleCards = serviceTab === 'core' ? CORE_CARDS : MORE_CARDS;
-
   return (
     <div id="top" className="min-h-screen bg-canvas text-slate antialiased">
       <div className="bg-charcoal text-white/90 text-sm">
@@ -230,15 +216,19 @@ export default function App() {
       </div>
 
       <header className="sticky top-0 z-50 bg-white border-b border-border-cool">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] md:h-20 flex items-center justify-between gap-4">
-          <a href="#top" className="shrink-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] md:h-20 flex items-center justify-between gap-2 sm:gap-4">
+          <a href="#top" className="shrink-0 flex items-center gap-2.5 md:gap-3">
             <img
               src="/sanara-logo.png"
-              alt="Sanara Home Care"
-              className="h-11 md:h-14 w-auto object-contain"
+              alt=""
+              className="h-11 max-[359px]:h-8 md:h-14 w-auto object-contain"
               loading="eager"
               fetchPriority="high"
             />
+            <span className="font-serif font-semibold text-charcoal whitespace-nowrap leading-tight">
+              <span className="block text-lg md:text-xl">Sanara</span>{' '}
+              <span className="block text-[12px] md:text-[13px]">Care Concierge & Counseling</span>
+            </span>
           </a>
 
           <nav className="hidden lg:flex items-center gap-7 text-[12px] font-bold tracking-[0.14em] text-charcoal">
@@ -253,7 +243,7 @@ export default function App() {
             href="#consultation"
             className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-sm cta-peach text-[12px] font-bold tracking-[0.06em] uppercase transition-colors min-h-[44px]"
           >
-            Book Free Consultation
+            Book a Consultation
           </a>
 
           <button
@@ -283,7 +273,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen(false)}
               className="inline-flex w-full items-center justify-center mt-2 px-5 py-3 rounded-sm cta-peach text-[12px] font-bold tracking-[0.06em] uppercase"
             >
-              Book Free Consultation
+              Book a Consultation
             </a>
           </div>
         )}
@@ -291,23 +281,24 @@ export default function App() {
 
       <section className="bg-charcoal">
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 items-stretch lg:h-[560px]">
-          <div className="px-6 lg:pl-16 lg:pr-12 py-12 lg:py-16 flex flex-col justify-center space-y-6 text-white">
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold leading-[1.12] tracking-tight text-white">
-              Care That Feels Like Home.
+          <div className="px-6 lg:pl-16 lg:pr-12 py-12 lg:py-8 flex flex-col justify-center space-y-6 lg:space-y-5 text-white">
+            <p className="text-sm font-bold tracking-[0.04em] text-blush leading-relaxed max-w-xl">{TAGLINE}</p>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[42px] xl:text-[52px] font-semibold leading-[1.12] tracking-tight text-white">
+              Clinician-Led Care, Coordinated Around You.
             </h1>
-            <p className="text-lg sm:text-xl text-white/85 leading-relaxed max-w-xl">
-              Providing compassionate, dignified non-medical homemaker and companion care tailored to Windsor and Hartford County families.
+            <p className="text-lg text-white/85 leading-relaxed max-w-xl">
+              A Master&apos;s-prepared Nurse Educator and Care Manager handles medical appointments, care coordination, health education, and vetting outside aides, paired with integrated mental health counseling for anxiety, depression, and life transitions.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
                 href="#consultation"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm cta-blush text-base font-bold min-h-[52px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 lg:px-5 xl:px-7 py-3.5 rounded-sm cta-blush text-base lg:text-sm xl:text-base whitespace-nowrap font-bold min-h-[52px] transition-colors"
               >
-                Request a Custom Care Plan
+                Request a Consultation
               </a>
               <a
                 href="#approach"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm border border-white/35 text-white text-base font-bold hover:bg-white/10 min-h-[52px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 lg:px-5 xl:px-7 py-3.5 rounded-sm border border-white/35 text-white text-base lg:text-sm xl:text-base whitespace-nowrap font-bold hover:bg-white/10 min-h-[52px] transition-colors"
               >
                 Explore Our Approach
                 <ArrowRight className="w-4 h-4" />
@@ -316,9 +307,9 @@ export default function App() {
           </div>
           <div className="relative w-full h-[380px] lg:h-full overflow-hidden">
             <img
-              src={IMG.sofa}
-              alt="Sanara caregiver sharing a warm moment with a senior at home"
-              className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
+              src={IMG.reading}
+              alt="An older adult and a care professional sharing a smile over a book at home"
+              className="absolute inset-0 w-full h-full object-cover object-[35%_20%]"
               loading="eager"
               fetchPriority="high"
             />
@@ -326,15 +317,15 @@ export default function App() {
         </div>
       </section>
 
-      <section id="caregivers" className="bg-gradient-to-b from-white from-50% to-charcoal to-50% lg:bg-[linear-gradient(to_right,#FFFFFF_0%,#FFFFFF_50%,#26313F_50%,#26313F_100%)] overflow-visible">
+      <section id="about" className="scroll-mt-20 bg-gradient-to-b from-white from-50% to-charcoal to-50% lg:bg-[linear-gradient(to_right,#FFFFFF_0%,#FFFFFF_50%,#26313F_50%,#26313F_100%)] overflow-visible">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-8 px-4 sm:px-6 lg:px-8 py-14 md:py-20">
           <div className="lg:col-span-4 order-1 bg-white lg:bg-transparent px-2 sm:px-4 lg:px-2 py-6 lg:py-10 flex flex-col justify-center space-y-5">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Active Support</span>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">About Sanara</span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
-              Active, Hands-On Support
+              A High-Touch, Collaborative Practice
             </h2>
             <p className="text-lg text-slate leading-relaxed">
-              Certified, thoroughly vetted companions walk alongside your loved one—indoors and out—with calm confidence, clear communication, and consistent navy Sanara uniforms.
+              Sanara is a boutique, clinician-led practice in Windsor. Our Master&apos;s-prepared Nurse Educator and Care Manager works side by side with integrated mental health counseling, so practical needs and emotional wellbeing are part of the same conversation.
             </p>
             <a
               href="#services"
@@ -348,9 +339,9 @@ export default function App() {
           <div className="lg:col-span-4 order-2 flex justify-center">
             <div className="w-full max-w-[320px] aspect-[3/4] rounded-2xl overflow-hidden shadow-float border-4 border-white">
               <img
-                src={IMG.walker}
-                alt="Sanara caregiver assisting a senior with a walker outdoors"
-                className="h-full w-full object-cover object-top"
+                src={IMG.meds}
+                alt="A care professional explaining a medication bottle to an older adult"
+                className="h-full w-full object-cover object-[60%_top]"
                 loading="lazy"
               />
             </div>
@@ -358,21 +349,16 @@ export default function App() {
 
           <div className="lg:col-span-4 order-3 bg-charcoal lg:bg-transparent rounded-2xl lg:rounded-none px-6 sm:px-8 lg:px-2 py-10 lg:py-10 flex flex-col justify-center space-y-5 text-white overflow-visible">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
-              The Sanara Uniform Standard
+              What We Bring Together
             </h2>
-            <div className="inline-flex w-fit items-center gap-2 rounded-md bg-blush px-4 py-2 text-sm font-bold text-charcoal">
-              <ShieldCheck className="w-4 h-4" />
-              100% Vetted & Photo ID Verified
-            </div>
-            <ul className="space-y-3 text-white/85">
-              {[
-                'Verified Identity',
-                'Fully Background Checked',
-                'Consistent Navy Uniforms',
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-blush shrink-0" />
-                  <span>{item}</span>
+            <ul className="space-y-4 text-white/85">
+              {PRACTICE_AREAS.map((area) => (
+                <li key={area.title} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-blush shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="block text-white">{area.title}</strong>
+                    {area.description}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -380,222 +366,111 @@ export default function App() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-24 pt-20 md:pt-28 pb-8 md:pb-10 px-4 sm:px-6 lg:px-8 bg-canvas">
+      <section id="services" className="scroll-mt-20 py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Everyday Care</span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
-                Thoughtful non-medical support for daily living
-              </h2>
-              <p className="text-lg text-slate leading-relaxed">
-                Practical help and warm human connection—always non-medical homemaker and companion care designed around your family’s rhythm.
-              </p>
-            </div>
-
-            <div className="inline-flex rounded-full border border-border-cool bg-white p-1 shadow-soft">
-              <button
-                type="button"
-                onClick={() => setServiceTab('core')}
-                className={`px-4 py-2.5 rounded-full text-sm font-bold transition-colors ${
-                  serviceTab === 'core' ? 'bg-charcoal text-white' : 'text-charcoal hover:bg-mist'
-                }`}
-              >
-                Core Daily Care
-              </button>
-              <button
-                type="button"
-                onClick={() => setServiceTab('more')}
-                className={`px-4 py-2.5 rounded-full text-sm font-bold transition-colors ${
-                  serviceTab === 'more' ? 'bg-charcoal text-white' : 'text-charcoal hover:bg-mist'
-                }`}
-              >
-                More Ways We Help
-              </button>
-            </div>
+          <div className="space-y-3 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Services</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
+              Three levels of support for you and your family
+            </h2>
+            <p className="text-lg text-slate leading-relaxed">
+              Choose the tier that sounds closest to what you need. We can talk through the details in your consultation.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-0">
-            {visibleCards.map((card, index) => (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {TIERS.map((tier) => (
               <article
-                key={card.title}
-                className={`group bg-white rounded-2xl overflow-hidden shadow-soft card-blush-edge flex flex-col ${
-                  card.highlights ? 'col-span-full lg:flex-row' : ''
-                }`}
+                key={tier.title}
+                className="group bg-white rounded-2xl overflow-hidden shadow-soft card-blush-edge flex flex-col"
               >
-                <div
-                  className={`relative aspect-[4/3] overflow-hidden bg-mist ${
-                    card.highlights ? 'sm:aspect-[2/1] lg:aspect-auto lg:w-2/5 lg:shrink-0' : ''
-                  }`}
-                >
+                <div className="relative aspect-[4/3] sm:aspect-[2/1] lg:aspect-[4/3] overflow-hidden bg-mist">
                   <img
-                    src={card.image}
-                    alt=""
-                    className={`img-zoom absolute inset-0 h-full w-full object-cover object-top ${
-                      card.highlights ? 'lg:object-[20%_top]' : ''
-                    }`}
+                    src={tier.image}
+                    alt={tier.alt}
+                    className={`img-zoom absolute inset-x-0 top-0 w-full object-cover ${tier.imageClass}`}
                     loading="lazy"
                   />
                 </div>
-                <div className={`p-5 space-y-2.5 flex-1 flex flex-col ${CARD_BLOCKS[index % CARD_BLOCKS.length]}`}>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-blush">
-                    {card.label}
+                <div className={`p-6 space-y-3 flex-1 flex flex-col ${tier.block}`}>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-charcoal/70">
+                    {tier.label}
                   </span>
-                  <h3 className="font-serif text-xl font-semibold text-charcoal">{card.title}</h3>
-                  <p className={`text-sm text-slate leading-relaxed ${card.highlights ? '' : 'flex-1'}`}>{card.description}</p>
-                  {card.highlights && (
-                    <ul className="space-y-2 text-sm text-slate leading-relaxed flex-1">
-                      {card.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-blush shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <h3 className="font-serif text-2xl font-semibold text-charcoal leading-snug">{tier.title}</h3>
+                  <p className="text-base text-slate leading-relaxed">{tier.description}</p>
+                  <ul className="space-y-2 text-[15px] text-slate leading-relaxed flex-1">
+                    {tier.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-charcoal shrink-0 mt-1" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                   <a
                     href="#consultation"
-                    onClick={card.intakeOption ? (event) => requestService(event, card.intakeOption) : undefined}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-charcoal hover:text-blush transition-colors pt-2"
+                    onClick={(event) => requestService(event, tier.intakeOption)}
+                    aria-label={`Request a consultation for ${tier.title}`}
+                    className="inline-flex w-fit items-center gap-1.5 min-h-[44px] text-sm font-bold text-charcoal hover:underline underline-offset-4"
                   >
-                    Learn more
+                    Request a consultation
                     <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </article>
             ))}
           </div>
+
+          <p className="text-base text-slate leading-relaxed">
+            Interested only in nursing education or counseling? You can choose either one on the{' '}
+            <a href="#consultation" className="font-bold text-charcoal underline underline-offset-4">
+              consultation form
+            </a>
+            .
+          </p>
         </div>
       </section>
 
-      <section id="live-in-care" className="scroll-mt-24 mt-0 pt-0 pb-14 md:pb-16 px-4 sm:px-6 lg:px-8 bg-canvas">
-        <div className="max-w-7xl mx-auto bg-charcoal rounded-[28px] overflow-hidden shadow-float">
-          <div className="grid md:grid-cols-2 gap-0 items-stretch">
-            <div className="relative min-h-[320px] md:min-h-full aspect-[4/5] md:aspect-auto">
-              <img
-                src={IMG.liveIn}
-                alt="Sanara live-in caregiver tucking a blanket around a senior at home in the evening"
-                className="absolute inset-0 h-full w-full object-cover object-top"
-                loading="lazy"
-              />
-            </div>
-            <div className="p-8 md:p-12 lg:p-14 flex flex-col justify-center space-y-5 text-white">
-              <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center rounded-full bg-peach px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-charcoal">
-                  Most Requested
-                </span>
-                <span className="inline-flex items-center rounded-full bg-peach/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-charcoal">
-                  24/7 Peace of Mind
-                </span>
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
-                Live-In Care
-              </h2>
-              <p className="text-lg text-white/85 leading-relaxed">
-                Round-the-clock non-medical companionship so your loved one can age safely at home—day and night—with a consistent, vetted Sanara caregiver by their side.
-              </p>
-              <ul className="space-y-2.5 text-[15px] text-white/90">
-                {LIVE_IN_HIGHLIGHTS.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-blush shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#consultation"
-                onClick={(event) => requestService(event, 'Live-In Care')}
-                className="inline-flex w-fit items-center gap-2 px-6 py-3.5 rounded-sm cta-blush text-sm font-bold transition-colors min-h-[48px]"
-              >
-                Request Live-In Care Plan →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="approach" className="bg-charcoal py-10 md:py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <section id="approach" className="scroll-mt-20 bg-charcoal py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 flex flex-col justify-center space-y-4 text-white">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Our Approach</span>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white leading-tight">
-              Every Moment Matters — Windsor & Hartford County
+              Care Needs and Emotional Health, Considered Together
             </h2>
             <p className="text-base text-white/80 leading-relaxed">
-              Providing compassionate, dignified non-medical homemaker and companion care tailored to families who want loved ones to thrive at home.
+              Families can find themselves managing appointments, medications, outside agencies, and their own stress all at once. Care management keeps the practical pieces organized, and counseling makes room for how it all feels.
             </p>
             <a
               href="#consultation"
               className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-sm cta-blush text-sm font-bold transition-colors"
             >
-              Book Free Consultation
+              Book a Consultation
               <ArrowRight className="w-4 h-4" />
             </a>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div className="rounded-xl bg-blush px-4 py-3 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal/70">
-                  The Sanara Promise
-                </span>
-                <p className="font-serif text-sm font-semibold text-charcoal leading-snug">
-                  Care that feels like family—vetted, consistent, and always non-medical.
-                </p>
-              </div>
-              <div className="rounded-xl bg-mist px-4 py-3 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-blush">
-                  Flexible Scheduling
-                </span>
-                <p className="text-sm font-medium text-charcoal leading-snug">
-                  Hourly to live-in coverage that adapts to your family&apos;s rhythm.
-                </p>
-              </div>
-            </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-2.5">
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl overflow-hidden h-[155px] sm:h-[175px]">
-                <img
-                  src={IMG.reading}
-                  alt=""
-                  className="h-full w-full object-cover object-[center_15%]"
-                  loading="lazy"
-                />
-              </div>
-              <div className="rounded-2xl overflow-hidden h-[155px] sm:h-[175px]">
-                <img
-                  src={IMG.hydration}
-                  alt=""
-                  className="h-full w-full object-cover object-[center_15%]"
-                  loading="lazy"
-                />
-              </div>
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-2xl overflow-hidden aspect-[3/2]">
+              <img src={IMG.sofa} alt="" className="h-full w-full object-cover" loading="lazy" />
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
-              <div className="rounded-2xl overflow-hidden h-[135px] sm:h-[150px]">
-                <img
-                  src={IMG.housekeeping}
-                  alt=""
-                  className="h-full w-full object-cover object-top"
-                  loading="lazy"
-                />
-              </div>
-              <div className="rounded-2xl overflow-hidden h-[135px] sm:h-[150px]">
-                <img
-                  src={IMG.groceryProduce}
-                  alt=""
-                  className="h-full w-full object-cover object-[center_18%]"
-                  loading="lazy"
-                />
-              </div>
-              <div className="col-span-2 md:col-span-1 rounded-2xl overflow-hidden h-[135px] sm:h-[150px]">
-                <img
-                  src={IMG.loadingBags}
-                  alt=""
-                  className="h-full w-full object-cover object-top"
-                  loading="lazy"
-                />
-              </div>
+            <div className="rounded-2xl overflow-hidden aspect-[3/2]">
+              <img src={IMG.mug} alt="" className="h-full w-full object-cover" loading="lazy" />
+            </div>
+            <div className="rounded-xl bg-blush px-4 py-3 space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal/70">
+                The Sanara Promise
+              </span>
+              <p className="font-serif text-sm font-semibold text-charcoal leading-snug">
+                Personal, collaborative care, led by clinicians.
+              </p>
+            </div>
+            <div className="rounded-xl bg-mist px-4 py-3 space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal/70">
+                Outside Home Care Agencies
+              </span>
+              <p className="text-sm font-medium text-charcoal leading-snug">
+                When you need hands-on help at home, we vet and manage external aides for you.
+              </p>
             </div>
           </div>
         </div>
@@ -612,7 +487,7 @@ export default function App() {
                 Thank you, {formData.name || 'Friend'}.
               </h3>
               <p className="text-lg text-slate max-w-xl mx-auto">
-                We have received your care inquiry for <strong>{selectedCareFor}</strong>. A Sanara Care Coordinator will reach out shortly to discuss a personalized plan.
+                We have received your care inquiry for <strong>{selectedCareFor}</strong>. Someone from Sanara will reach out shortly to discuss a personalized plan.
               </p>
               <button
                 type="button"
@@ -663,16 +538,7 @@ export default function App() {
                   2. What kind of support would be most helpful? (Select all that apply)
                 </label>
                 <div className="flex flex-wrap gap-3">
-                  {[
-                    'Live-In Care',
-                    'Companionship',
-                    'Meal Preparation',
-                    'Light Housekeeping',
-                    'Errands & Transportation',
-                    'Post-Procedure Escort',
-                    'Respite Care',
-                    'Not Sure Yet',
-                  ].map((service) => {
+                  {SERVICE_OPTIONS.map((service) => {
                     const active = selectedServices.includes(service);
                     return (
                       <button
@@ -731,7 +597,7 @@ export default function App() {
                     type="text"
                     value={formData.preferredSchedule}
                     onChange={(e) => setFormData({ ...formData, preferredSchedule: e.target.value })}
-                    placeholder="e.g., weekday mornings, overnight, live-in"
+                    placeholder="e.g., weekday mornings, evenings, flexible"
                     className="w-full px-4 py-3.5 rounded-md bg-canvas border border-border-cool text-lg text-charcoal focus:outline-none focus:ring-2 focus:ring-blush/50 min-h-[52px]"
                   />
                 </div>
@@ -756,7 +622,7 @@ export default function App() {
                   rows={4}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="Daily routines, care needs, or questions for your care coordinator"
+                  placeholder="Care needs, upcoming appointments, or questions for us"
                   className="w-full px-4 py-3.5 rounded-md bg-canvas border border-border-cool text-lg text-charcoal focus:outline-none focus:ring-2 focus:ring-blush/50 resize-y"
                 />
               </div>
@@ -772,7 +638,7 @@ export default function App() {
                 disabled={submitting}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-sm cta-blush text-lg font-bold transition-colors min-h-[56px] disabled:opacity-70"
               >
-                <span>{submitting ? 'Sending Request...' : 'Request Free Care Consultation'}</span>
+                <span>{submitting ? 'Sending Request...' : 'Request a Consultation'}</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </form>
@@ -786,13 +652,13 @@ export default function App() {
             <div className="space-y-3 max-w-md">
               <img
                 src="/sanara-logo.png"
-                alt="Sanara Home Care"
+                alt=""
                 className="h-14 w-auto object-contain bg-white rounded-2xl p-2"
                 loading="lazy"
               />
-              <div className="font-serif text-2xl font-semibold text-white">Sanara Home Care</div>
+              <div className="font-serif text-2xl font-semibold text-white">{BRAND}</div>
               <p className="text-base text-white/70">
-                Compassionate non-medical homemaker and companion care serving families across Windsor and Greater Hartford, Connecticut.
+                {TAGLINE} for families across Windsor and Hartford County, Connecticut.
               </p>
               <div className="text-sm text-white/65 space-y-1 pt-2">
                 <div>Primary: care@sanarahomecare.com</div>
@@ -807,7 +673,7 @@ export default function App() {
                   <li key={item.label}>
                     <a
                       href={item.href}
-                      onClick={item.tab ? () => setServiceTab(item.tab) : undefined}
+                      onClick={item.intakeOption ? (event) => requestService(event, item.intakeOption) : undefined}
                       className="hover:text-white transition-colors"
                     >
                       {item.label}
@@ -817,12 +683,11 @@ export default function App() {
               </ul>
             </div>
             <div className="text-sm text-white/65 space-y-1 lg:text-right">
-              <div>NAICS 624120 • Registered with the Connecticut Department of Consumer Protection</div>
-              <div>© {new Date().getFullYear()} Sanara Home Care LLC. All rights reserved.</div>
+              <div>© {new Date().getFullYear()} {BRAND}. All rights reserved.</div>
             </div>
           </div>
           <p className="text-xs text-white/50 leading-relaxed max-w-4xl">
-            Lifestyle photographs are illustrative and do not depict actual employees or clients. Sanara Home Care provides non-medical homemaker and companion services only.
+            Lifestyle photographs are illustrative and do not depict actual employees or clients. {BRAND} does not employ home care aides. Hands-on care at home is provided by external aides and agencies that we vet and help manage.
           </p>
         </div>
       </footer>

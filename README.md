@@ -1,4 +1,4 @@
-# Sanara Home Care
+# Sanara Care Concierge & Counseling
 
 ## Care inquiry email notifications
 
@@ -10,7 +10,7 @@ Each new row in `public.care_inquiries` can trigger a Supabase Database Webhook 
 | --- | --- | --- |
 | `RESEND_API_KEY` | Vercel | Resend API key with sending access |
 | `INQUIRY_WEBHOOK_SECRET` | Vercel | A long random secret you generate |
-| `RESEND_FROM_EMAIL` | Vercel (optional) | Sender address on a domain verified in Resend. Defaults to `Sanara Home Care <notifications@sanarahomecare.com>` |
+| `RESEND_FROM_EMAIL` | Vercel (optional) | Sender address on a domain verified in Resend. Defaults to `Sanara Care Concierge & Counseling <notifications@sanarahomecare.com>` |
 | `x-webhook-secret` header | Supabase Database Webhook | The same value as `INQUIRY_WEBHOOK_SECRET` |
 
 Supabase needs no environment variables for this. The shared secret is stored only as that webhook header.

@@ -4,7 +4,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 // Setup steps are in README.md under "Care inquiry email notifications".
 
 const RECIPIENT = 'care@sanarahomecare.com';
-const DEFAULT_FROM = 'Sanara Home Care <notifications@sanarahomecare.com>';
+const DEFAULT_FROM = 'Sanara Care Concierge & Counseling <notifications@sanarahomecare.com>';
 const SECRET_HEADER = 'x-webhook-secret';
 const RESEND_URL = 'https://api.resend.com/emails';
 const NOT_PROVIDED = 'Not provided';
@@ -90,7 +90,7 @@ function buildEmail(record) {
 <html lang="en">
 <body style="margin:0;padding:24px 12px;background:#F9F8F6;font-family:Arial,Helvetica,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E6E3DF;">
-<tr><td style="padding:20px 24px;background:#26313F;color:#FFFFFF;font-size:18px;font-weight:bold;">Sanara Home Care</td></tr>
+<tr><td style="padding:20px 24px;background:#26313F;color:#FFFFFF;font-size:18px;font-weight:bold;">Sanara Care Concierge &amp; Counseling</td></tr>
 <tr><td style="padding:24px 24px 12px;font-size:20px;font-weight:bold;color:#26313F;">New care inquiry</td></tr>
 <tr><td style="padding:0 8px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">

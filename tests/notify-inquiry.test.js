@@ -14,7 +14,7 @@ const baseRecord = {
   name: 'Jane Smith',
   phone: '(860) 555-0199',
   email: 'jane@example.com',
-  services: ['Live-In Care', 'Companionship'],
+  services: ['Nursing & Health Education', 'Mental Health Counseling'],
   preferred_schedule: 'Weekday mornings',
   message: 'Care for: My Parent\nTown / ZIP: Windsor',
   created_at: '2026-12-27T23:00:00Z',
@@ -70,7 +70,7 @@ test('sends the inquiry through Resend to the fixed recipient', async () => {
   assert.equal(calls[0].init.headers.Authorization, 'Bearer re_test_key');
   assert.equal(calls[0].init.headers['Idempotency-Key'], `care-inquiry-${baseRecord.id}`);
   assert.deepEqual(email.to, ['care@sanarahomecare.com']);
-  assert.equal(email.from, 'Sanara Home Care <notifications@sanarahomecare.com>');
+  assert.equal(email.from, 'Sanara Care Concierge & Counseling <notifications@sanarahomecare.com>');
   assert.equal(email.reply_to, 'jane@example.com');
   assert.equal(email.subject, 'New care inquiry from Jane Smith');
 
@@ -78,8 +78,8 @@ test('sends the inquiry through Resend to the fixed recipient', async () => {
     'Jane Smith',
     '(860) 555-0199',
     'jane@example.com',
-    'Live-In Care',
-    'Companionship',
+    'Nursing &amp; Health Education',
+    'Mental Health Counseling',
     'Weekday mornings',
     'Care for: My Parent<br>Town / ZIP: Windsor',
   ]) {
@@ -87,15 +87,15 @@ test('sends the inquiry through Resend to the fixed recipient', async () => {
   }
 });
 
-test('includes the Post-Procedure Escort service in the email', async () => {
+test('lists the new service options in the email', async () => {
   const response = await handler.fetch(
-    webhook({ ...baseRecord, services: ['Companionship', 'Post-Procedure Escort'] }),
+    webhook({ ...baseRecord, services: ['Care Coordination & Concierge', 'Intensive Support Package'] }),
   );
   assert.equal(response.status, 200);
 
   const email = sentEmail();
-  assert.ok(email.html.includes('<li>Post-Procedure Escort</li>'));
-  assert.ok(email.text.includes('Services: Companionship, Post-Procedure Escort'));
+  assert.ok(email.html.includes('<li>Care Coordination &amp; Concierge</li>'));
+  assert.ok(email.text.includes('Services: Care Coordination & Concierge, Intensive Support Package'));
 });
 
 test('uses RESEND_FROM_EMAIL when configured', async () => {

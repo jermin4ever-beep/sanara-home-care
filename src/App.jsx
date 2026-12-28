@@ -10,15 +10,16 @@ import {
 import { supabase } from './lib/supabase';
 
 const BRAND = 'Sanara Care Concierge & Counseling';
+const CONSULT_CTA = 'Request a Free Consultation';
 const TAGLINE = 'Private Care Management, Nursing Education & Mental Health Counseling';
 
 const IMG = {
-  sofa: '/images/lifestyle/companionship-sofa.webp',
-  mug: '/images/lifestyle/companionship-mug.webp',
-  meds: '/images/lifestyle/medication-reminders.webp',
-  reading: '/images/lifestyle/social-engagement-reading.webp',
-  tablet: '/images/lifestyle/social-engagement-tablet.webp',
-  evening: '/images/lifestyle/live-in-care.jpg',
+  sofa: '/images/lifestyle/companionship-sofa-plain.webp',
+  mug: '/images/lifestyle/companionship-mug-plain.webp',
+  meds: '/images/lifestyle/medication-reminders-plain.webp',
+  reading: '/images/lifestyle/social-engagement-reading-plain.webp',
+  tablet: '/images/lifestyle/social-engagement-tablet-plain.webp',
+  evening: '/images/lifestyle/evening-armchair-plain.jpg',
 };
 
 const NAV_LINKS = [
@@ -217,21 +218,20 @@ export default function App() {
 
       <header className="sticky top-0 z-50 bg-white border-b border-border-cool">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] md:h-20 flex items-center justify-between gap-2 sm:gap-4">
-          <a href="#top" className="shrink-0 flex items-center gap-2.5 md:gap-3">
+          <a href="#top" aria-label={BRAND} className="shrink-0 flex items-baseline gap-2 md:gap-2.5">
             <img
-              src="/sanara-logo.png"
+              src="/sanara-logo-mark.png"
               alt=""
               className="h-11 max-[359px]:h-8 md:h-14 w-auto object-contain"
               loading="eager"
               fetchPriority="high"
             />
-            <span className="font-serif font-semibold text-charcoal whitespace-nowrap leading-tight">
-              <span className="block text-lg md:text-xl">Sanara</span>{' '}
-              <span className="block text-[12px] md:text-[13px]">Care Concierge & Counseling</span>
+            <span className="font-serif font-semibold text-charcoal whitespace-nowrap leading-none text-[12px] min-[375px]:text-[14px] md:text-base lg:text-[14px] xl:text-lg">
+              Care Concierge & Counseling
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-[12px] font-bold tracking-[0.14em] text-charcoal">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] font-bold tracking-[0.14em] text-charcoal">
             {NAV_LINKS.map((link) => (
               <a key={link.label} href={link.href} className="hover:text-blush transition-colors py-2">
                 {link.label}
@@ -243,7 +243,7 @@ export default function App() {
             href="#consultation"
             className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-sm cta-peach text-[12px] font-bold tracking-[0.06em] uppercase transition-colors min-h-[44px]"
           >
-            Book a Consultation
+            {CONSULT_CTA}
           </a>
 
           <button
@@ -273,7 +273,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen(false)}
               className="inline-flex w-full items-center justify-center mt-2 px-5 py-3 rounded-sm cta-peach text-[12px] font-bold tracking-[0.06em] uppercase"
             >
-              Book a Consultation
+              {CONSULT_CTA}
             </a>
           </div>
         )}
@@ -281,7 +281,7 @@ export default function App() {
 
       <section className="bg-charcoal">
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 items-stretch lg:h-[560px]">
-          <div className="px-6 lg:pl-16 lg:pr-12 py-12 lg:py-8 flex flex-col justify-center space-y-6 lg:space-y-5 text-white">
+          <div className="px-6 lg:pl-10 xl:pl-16 lg:pr-8 xl:pr-12 py-12 lg:py-8 flex flex-col justify-center space-y-6 lg:space-y-5 text-white">
             <p className="text-sm font-bold tracking-[0.04em] text-blush leading-relaxed max-w-xl">{TAGLINE}</p>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[42px] xl:text-[52px] font-semibold leading-[1.12] tracking-tight text-white">
               Clinician-Led Care, Coordinated Around You.
@@ -294,7 +294,7 @@ export default function App() {
                 href="#consultation"
                 className="inline-flex items-center justify-center gap-2 px-7 lg:px-5 xl:px-7 py-3.5 rounded-sm cta-blush text-base lg:text-sm xl:text-base whitespace-nowrap font-bold min-h-[52px] transition-colors"
               >
-                Request a Consultation
+                {CONSULT_CTA}
               </a>
               <a
                 href="#approach"
@@ -409,10 +409,10 @@ export default function App() {
                   <a
                     href="#consultation"
                     onClick={(event) => requestService(event, tier.intakeOption)}
-                    aria-label={`Request a consultation for ${tier.title}`}
+                    aria-label={`${CONSULT_CTA} for ${tier.title}`}
                     className="inline-flex w-fit items-center gap-1.5 min-h-[44px] text-sm font-bold text-charcoal hover:underline underline-offset-4"
                   >
-                    Request a consultation
+                    {CONSULT_CTA}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -444,7 +444,7 @@ export default function App() {
               href="#consultation"
               className="inline-flex w-fit items-center gap-2 px-5 py-2.5 rounded-sm cta-blush text-sm font-bold transition-colors"
             >
-              Book a Consultation
+              {CONSULT_CTA}
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -638,7 +638,7 @@ export default function App() {
                 disabled={submitting}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-sm cta-blush text-lg font-bold transition-colors min-h-[56px] disabled:opacity-70"
               >
-                <span>{submitting ? 'Sending Request...' : 'Request a Consultation'}</span>
+                <span>{submitting ? 'Sending Request...' : CONSULT_CTA}</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </form>
@@ -650,13 +650,17 @@ export default function App() {
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col lg:flex-row items-start justify-between gap-10 border-b border-white/15 pb-10">
             <div className="space-y-3 max-w-md">
-              <img
-                src="/sanara-logo.png"
-                alt=""
-                className="h-14 w-auto object-contain bg-white rounded-2xl p-2"
-                loading="lazy"
-              />
-              <div className="font-serif text-2xl font-semibold text-white">{BRAND}</div>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/sanara-logo-mark.png"
+                  alt="Sanara"
+                  className="h-16 w-auto shrink-0 object-contain bg-white rounded-2xl p-2"
+                  loading="lazy"
+                />
+                <span className="font-serif text-xl sm:text-2xl font-semibold leading-tight text-white">
+                  Care Concierge & Counseling
+                </span>
+              </div>
               <p className="text-base text-white/70">
                 {TAGLINE} for families across Windsor and Hartford County, Connecticut.
               </p>

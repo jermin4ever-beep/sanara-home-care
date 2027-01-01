@@ -15,10 +15,9 @@ const TAGLINE = 'Private Care Management, Nursing Education & Mental Health Coun
 
 const IMG = {
   hero: '/images/hero-concierge.webp',
-  about: '/images/lifestyle/medication-reminders-plain.webp',
+  about: '/images/about-consultation.webp',
   team: '/images/team-collaboration.webp',
-  // No remaining suitable upload for Our Approach, so this slot keeps the current photo.
-  approach: '/images/lifestyle/companionship-sofa-plain.webp',
+  approach: '/images/approach-editorial.webp',
   coordination: '/images/tier-coordination.webp',
   counseling: '/images/tier-counseling.webp',
   intensive: '/images/tier-intensive.webp',
@@ -357,8 +356,8 @@ export default function App() {
             <div className="w-full max-w-[320px] aspect-[3/4] rounded-2xl overflow-hidden shadow-float border-4 border-white">
               <img
                 src={IMG.about}
-                alt="A care professional explaining a medication bottle to an older adult"
-                className="h-full w-full object-cover object-[60%_top]"
+                alt="A care professional reviewing a tablet with an older adult"
+                className="h-full w-full object-cover object-center"
                 loading="lazy"
               />
             </div>
@@ -502,8 +501,8 @@ export default function App() {
             <div className="sm:col-span-2 rounded-2xl overflow-hidden aspect-[16/9]">
               <img
                 src={IMG.approach}
-                alt="Two people sitting together on a sofa and smiling"
-                className="h-full w-full object-cover"
+                alt="A care professional smiling during a phone call"
+                className="h-full w-full object-cover object-[center_18%]"
                 loading="lazy"
               />
             </div>

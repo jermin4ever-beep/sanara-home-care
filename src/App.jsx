@@ -13,15 +13,15 @@ const BRAND = 'Sanara Care Concierge & Counseling';
 const CONSULT_CTA = 'Request a Free Consultation';
 const TAGLINE = 'Private Care Management, Nursing Education & Mental Health Counseling';
 
-// Named polish photos were not in the repo. Keep each slot on its current image.
 const IMG = {
-  hero: '/images/lifestyle/social-engagement-reading-plain.webp',
+  hero: '/images/hero-concierge.webp',
   about: '/images/lifestyle/medication-reminders-plain.webp',
-  team: '/images/lifestyle/companionship-mug-plain.webp',
-  sofa: '/images/lifestyle/companionship-sofa-plain.webp',
-  reading: '/images/lifestyle/social-engagement-reading-plain.webp',
-  tablet: '/images/lifestyle/social-engagement-tablet-plain.webp',
-  evening: '/images/lifestyle/evening-armchair-plain.jpg',
+  team: '/images/team-collaboration.webp',
+  // No remaining suitable upload for Our Approach, so this slot keeps the current photo.
+  approach: '/images/lifestyle/companionship-sofa-plain.webp',
+  coordination: '/images/tier-coordination.webp',
+  counseling: '/images/tier-counseling.webp',
+  intensive: '/images/tier-intensive.webp',
 };
 
 const NAV_LINKS = [
@@ -42,8 +42,8 @@ const SERVICE_OPTIONS = [
 
 const TIERS = [
   {
-    image: IMG.tablet,
-    alt: 'A care professional and an older adult looking at a tablet together',
+    image: IMG.coordination,
+    alt: 'A care professional taking notes during a consultation',
     block: 'bg-peach',
     label: 'Tier 1',
     title: 'Care Coordination & Concierge',
@@ -58,8 +58,8 @@ const TIERS = [
     intakeOption: 'Care Coordination & Concierge',
   },
   {
-    image: IMG.reading,
-    alt: 'An older adult and a care professional smiling over a book',
+    image: IMG.counseling,
+    alt: 'A counselor listening during a one-on-one conversation',
     block: 'bg-mist',
     label: 'Tier 2',
     title: 'Integrated Care & Counseling',
@@ -72,8 +72,8 @@ const TIERS = [
     intakeOption: 'Integrated Care & Counseling Package',
   },
   {
-    image: IMG.evening,
-    alt: 'A care professional settling a blanket over an older adult in an armchair',
+    image: IMG.intensive,
+    alt: 'A couple meeting with a care professional',
     block: 'bg-[#F8E4DC]',
     label: 'Tier 3',
     title: 'Intensive Support',
@@ -325,8 +325,8 @@ export default function App() {
           <div className="relative w-full h-[380px] lg:h-full overflow-hidden">
             <img
               src={IMG.hero}
-              alt="An older adult and a care professional sharing a smile over a book at home"
-              className="absolute inset-0 w-full h-full object-cover object-[35%_20%]"
+              alt="A care professional reviewing a tablet with an older couple on a sofa"
+              className="absolute inset-0 w-full h-full object-cover object-center"
               loading="eager"
               fetchPriority="high"
             />
@@ -389,7 +389,7 @@ export default function App() {
             <div className="rounded-2xl overflow-hidden shadow-soft aspect-[4/3]">
               <img
                 src={IMG.team}
-                alt="Two people smiling together over a mug at a table"
+                alt="A care professional reviewing a care plan with an older adult and a family member"
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
@@ -501,7 +501,7 @@ export default function App() {
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="sm:col-span-2 rounded-2xl overflow-hidden aspect-[16/9]">
               <img
-                src={IMG.sofa}
+                src={IMG.approach}
                 alt="Two people sitting together on a sofa and smiling"
                 className="h-full w-full object-cover"
                 loading="lazy"

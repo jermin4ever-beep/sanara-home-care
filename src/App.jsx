@@ -13,10 +13,12 @@ const BRAND = 'Sanara Care Concierge & Counseling';
 const CONSULT_CTA = 'Request a Free Consultation';
 const TAGLINE = 'Private Care Management, Nursing Education & Mental Health Counseling';
 
+// Named polish photos were not in the repo. Keep each slot on its current image.
 const IMG = {
+  hero: '/images/lifestyle/social-engagement-reading-plain.webp',
+  about: '/images/lifestyle/medication-reminders-plain.webp',
+  team: '/images/lifestyle/companionship-mug-plain.webp',
   sofa: '/images/lifestyle/companionship-sofa-plain.webp',
-  mug: '/images/lifestyle/companionship-mug-plain.webp',
-  meds: '/images/lifestyle/medication-reminders-plain.webp',
   reading: '/images/lifestyle/social-engagement-reading-plain.webp',
   tablet: '/images/lifestyle/social-engagement-tablet-plain.webp',
   evening: '/images/lifestyle/evening-armchair-plain.jpg',
@@ -25,6 +27,7 @@ const IMG = {
 const NAV_LINKS = [
   { href: '#services', label: 'SERVICES' },
   { href: '#about', label: 'ABOUT' },
+  { href: '#team', label: 'CARE TEAM' },
   { href: '#approach', label: 'OUR APPROACH' },
   { href: '#consultation', label: 'CONTACT' },
 ];
@@ -41,17 +44,15 @@ const TIERS = [
   {
     image: IMG.tablet,
     alt: 'A care professional and an older adult looking at a tablet together',
-    // Extra height pushes the collage seam along this file's bottom edge out of frame.
-    imageClass: 'h-[106%] object-[60%_top]',
     block: 'bg-peach',
     label: 'Tier 1',
     title: 'Care Coordination & Concierge',
     description: 'Steady, organized help with the medical and practical details of care.',
     features: [
-      'Weekly check-ins',
-      'Doctor appointment scheduling',
-      'Medication and nursing education',
-      'Delivery coordination',
+      'Weekly health check-ins',
+      'Doctor appointment scheduling & coordination',
+      'Medication & nursing education',
+      'Delivery coordination & logistics',
       'Vetting and managing external home care aides',
     ],
     intakeOption: 'Care Coordination & Concierge',
@@ -59,30 +60,29 @@ const TIERS = [
   {
     image: IMG.reading,
     alt: 'An older adult and a care professional smiling over a book',
-    imageClass: 'h-full object-[35%_top]',
     block: 'bg-mist',
     label: 'Tier 2',
     title: 'Integrated Care & Counseling',
     description: 'Care coordination and emotional support, planned together.',
     features: [
-      'Everything in Care Coordination & Concierge',
-      'Weekly 1-on-1 mental health counseling',
+      'Everything in Care Coordination',
+      'Weekly 1-on-1 mental health counseling (individual therapy)',
+      'Integrated health & emotional wellness planning',
     ],
     intakeOption: 'Integrated Care & Counseling Package',
   },
   {
     image: IMG.evening,
     alt: 'A care professional settling a blanket over an older adult in an armchair',
-    imageClass: 'h-full object-top',
     block: 'bg-[#F8E4DC]',
     label: 'Tier 3',
     title: 'Intensive Support',
     description: 'Closer involvement when needs are changing quickly.',
     features: [
-      'Priority care coordination',
-      'Complex care transitions, such as post-hospital discharge',
-      'Family updates',
-      'Up to twice-weekly mental health counseling',
+      'Priority care coordination & family updates',
+      'Complex care transitions (such as post-hospital discharge)',
+      'Extended coordination with medical providers',
+      'Up to twice-weekly mental health counseling sessions',
     ],
     intakeOption: 'Intensive Support Package',
   },
@@ -105,7 +105,22 @@ const PRACTICE_AREAS = [
   },
 ];
 
-const FOOTER_SERVICES = [
+const CARE_TEAM = [
+  {
+    name: 'Nathalie Williams, RN, MSN',
+    title: 'Nurse Educator & Care Manager',
+    credential: null,
+    body: 'Registered Nurse with a Master of Science in Nursing Education and extensive background in long-term care management. Nathalie coordinates medical appointments, health and medication education, care transitions, and vets/manages external home care agencies.',
+  },
+  {
+    name: 'Jermin Williams, MS, LPCA',
+    title: 'Mental Health Counselor',
+    credential: 'Licensed Professional Counselor Associate holding a Master of Science in Clinical Mental Health Counseling (Capella University). Jermin provides compassionate, 1-on-1 counseling for anxiety, depression, grief, life transitions, and emotional wellbeing, practicing under clinical supervision.',
+    body: null,
+  },
+];
+
+const FOOTER_LINKS = [
   ...TIERS.map((tier) => ({ href: '#services', label: tier.title })),
   {
     href: '#consultation',
@@ -117,6 +132,8 @@ const FOOTER_SERVICES = [
     label: 'Mental Health Counseling',
     intakeOption: 'Mental Health Counseling',
   },
+  { href: '#consultation', label: 'Contact' },
+  { href: '#location', label: 'Location' },
 ];
 
 export default function App() {
@@ -307,7 +324,7 @@ export default function App() {
           </div>
           <div className="relative w-full h-[380px] lg:h-full overflow-hidden">
             <img
-              src={IMG.reading}
+              src={IMG.hero}
               alt="An older adult and a care professional sharing a smile over a book at home"
               className="absolute inset-0 w-full h-full object-cover object-[35%_20%]"
               loading="eager"
@@ -339,7 +356,7 @@ export default function App() {
           <div className="lg:col-span-4 order-2 flex justify-center">
             <div className="w-full max-w-[320px] aspect-[3/4] rounded-2xl overflow-hidden shadow-float border-4 border-white">
               <img
-                src={IMG.meds}
+                src={IMG.about}
                 alt="A care professional explaining a medication bottle to an older adult"
                 className="h-full w-full object-cover object-[60%_top]"
                 loading="lazy"
@@ -366,6 +383,38 @@ export default function App() {
         </div>
       </section>
 
+      <section id="team" className="scroll-mt-20 bg-white py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl overflow-hidden shadow-soft aspect-[4/3]">
+              <img
+                src={IMG.team}
+                alt="Two people smiling together over a mug at a table"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-3">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-blush">Meet Your Care Team</span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+                Clinicians who coordinate care and counseling together
+              </h2>
+            </div>
+            <div className="space-y-6">
+              {CARE_TEAM.map((person) => (
+                <article key={person.name} className="rounded-2xl border border-border-cool bg-canvas p-6 space-y-2">
+                  <h3 className="font-serif text-2xl font-semibold text-charcoal leading-snug">{person.name}</h3>
+                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-blush">{person.title}</p>
+                  <p className="text-base text-slate leading-relaxed">{person.credential || person.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="services" className="scroll-mt-20 py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-canvas">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="space-y-3 max-w-2xl">
@@ -384,11 +433,11 @@ export default function App() {
                 key={tier.title}
                 className="group bg-white rounded-2xl overflow-hidden shadow-soft card-blush-edge flex flex-col"
               >
-                <div className="relative aspect-[4/3] sm:aspect-[2/1] lg:aspect-[4/3] overflow-hidden bg-mist">
+                <div className="relative aspect-[4/3] overflow-hidden bg-mist">
                   <img
                     src={tier.image}
                     alt={tier.alt}
-                    className={`img-zoom absolute inset-x-0 top-0 w-full object-cover ${tier.imageClass}`}
+                    className="img-zoom absolute inset-0 h-full w-full object-cover"
                     loading="lazy"
                   />
                 </div>
@@ -410,7 +459,7 @@ export default function App() {
                     href="#consultation"
                     onClick={(event) => requestService(event, tier.intakeOption)}
                     aria-label={`${CONSULT_CTA} for ${tier.title}`}
-                    className="inline-flex w-fit items-center gap-1.5 min-h-[44px] text-sm font-bold text-charcoal hover:underline underline-offset-4"
+                    className="inline-flex w-fit items-center justify-center gap-2 px-5 py-2.5 rounded-sm cta-blush text-sm font-bold transition-colors min-h-[44px]"
                   >
                     {CONSULT_CTA}
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -450,11 +499,13 @@ export default function App() {
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-2xl overflow-hidden aspect-[3/2]">
-              <img src={IMG.sofa} alt="" className="h-full w-full object-cover" loading="lazy" />
-            </div>
-            <div className="rounded-2xl overflow-hidden aspect-[3/2]">
-              <img src={IMG.mug} alt="" className="h-full w-full object-cover" loading="lazy" />
+            <div className="sm:col-span-2 rounded-2xl overflow-hidden aspect-[16/9]">
+              <img
+                src={IMG.sofa}
+                alt="Two people sitting together on a sofa and smiling"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
             </div>
             <div className="rounded-xl bg-blush px-4 py-3 space-y-1">
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal/70">
@@ -646,15 +697,15 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="bg-charcoal text-white/80 py-14 px-4 sm:px-6 lg:px-8">
+      <footer id="location" className="scroll-mt-20 bg-charcoal text-white/80 py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col lg:flex-row items-start justify-between gap-10 border-b border-white/15 pb-10">
             <div className="space-y-3 max-w-md">
               <div className="flex items-center gap-3">
                 <img
-                  src="/sanara-logo-mark.png"
+                  src="/sanara-logo-mark-clear.png"
                   alt="Sanara"
-                  className="h-16 w-auto shrink-0 object-contain bg-white rounded-2xl p-2"
+                  className="h-16 w-auto shrink-0 object-contain"
                   loading="lazy"
                 />
                 <span className="font-serif text-xl sm:text-2xl font-semibold leading-tight text-white">
@@ -673,7 +724,7 @@ export default function App() {
             <div className="space-y-3">
               <div className="text-xs font-bold uppercase tracking-[0.14em] text-blush">Services</div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-white/75">
-                {FOOTER_SERVICES.map((item) => (
+                {FOOTER_LINKS.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
